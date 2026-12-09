@@ -1,0 +1,230 @@
+// ============================================================
+//  NỘI DUNG CÁC TRANG CON — sửa chữ ở đây, không cần đụng code.
+//  Định dạng nhỏ được hỗ trợ trong chuỗi:  **chữ đậm**   `mã / đường dẫn`
+//  Danh sách sản phẩm nằm ở products.js; thông tin thương hiệu ở SITE (products.js).
+// ============================================================
+window.CONTENT = {
+  // ---------------- GIỚI THIỆU ----------------
+  about: {
+    eyebrow: "Giới thiệu",
+    title: "Công cụ nhỏ, bớt việc lặp lại cho dân thiết kế",
+    lead:
+      "QuickForm là bộ plugin, panel và script tự build cho Photoshop, Illustrator và After Effects. Mỗi công cụ sinh ra từ một việc lặp đi lặp lại có thật trong công việc hằng ngày, và được chia sẻ miễn phí cho cộng đồng.",
+    story: [
+      "Làm thiết kế lâu, ai cũng có những thao tác lặp lại hàng trăm lần mỗi tuần: copy hiệu ứng từ layer này sang layer khác, đặt tên lại từng artboard, gõ tên khách vào từng tấm thẻ, dựng lịch âm cho mùa Tết… Từng việc thì nhỏ, nhưng cộng lại là nhiều giờ làm tay.",
+      "QuickForm bắt đầu từ chính những việc đó. Khi một thao tác bị lặp lại đủ nhiều, nó được viết thành công cụ: bấm một lần thay cho mười lần. Công cụ nào dùng ổn trong công việc thật thì được đóng gói, viết hướng dẫn tiếng Việt và đưa lên đây.",
+      "Tất cả đều miễn phí. Nếu công cụ giúp bạn về sớm hơn một chút, vậy là đủ.",
+    ],
+    values: [
+      { icon: "bolt", title: "Bớt thao tác", text: "Mỗi công cụ giải quyết một việc cụ thể, gọn trong vài cú bấm hoặc một phím tắt." },
+      { icon: "gift", title: "Miễn phí", text: "Không thu phí, không cần tài khoản. Tải về, cài và dùng ngay." },
+      { icon: "chat", title: "Tiếng Việt", text: "Giao diện, hướng dẫn và hỗ trợ bằng tiếng Việt, viết cho người dùng Việt." },
+      { icon: "shield", title: "Chạy trên máy bạn", text: "Công cụ chạy trực tiếp trong phần mềm Adobe, không gửi file thiết kế của bạn đi đâu." },
+    ],
+    process: [
+      { title: "Gặp việc lặp lại", text: "Ghi lại thao tác tốn thời gian trong công việc thật." },
+      { title: "Viết công cụ", text: "Build thành plugin UXP, panel CEP hoặc script cho đúng phần mềm." },
+      { title: "Dùng thử thật", text: "Chạy trên file làm việc hằng ngày, sửa đến khi ổn định." },
+      { title: "Chia sẻ", text: "Đóng gói bộ cài, viết hướng dẫn tiếng Việt và đăng lên đây." },
+    ],
+    roadmap: [
+      { status: "Đang làm", active: true, title: "NTD Panel cho After Effects", text: "Gom các thao tác dựng hay dùng vào một panel." },
+      { status: "Đang làm", active: true, title: "VidNote", text: "Ứng dụng ghi chú và góp ý trực tiếp trên video theo mốc thời gian." },
+      { status: "Ý tưởng", title: "FrameNote · SoundNote", text: "Góp ý trên hình ảnh và âm thanh, cùng cách làm với VidNote." },
+      { status: "Ý tưởng", title: "FlowBoard", text: "Bảng theo dõi tiến độ dự án sáng tạo." },
+    ],
+    cta: "Có lỗi cần báo hay một việc lặp lại muốn được tự động hoá? Nhắn cho QuickForm, biết đâu nó sẽ thành công cụ tiếp theo.",
+  },
+
+  // ---------------- HƯỚNG DẪN CÀI ----------------
+  install: {
+    title: "Hướng dẫn cài đặt",
+    lead: "Công cụ QuickForm có 3 loại, mỗi loại cài một kiểu. Xem loại của công cụ ở trang chi tiết (ví dụ: Plugin UXP, Panel CEP, ScriptUI Panel), rồi làm theo phần tương ứng bên dưới.",
+    before: [
+      "Hiện các bộ cài được viết cho **Windows 10/11**.",
+      "**Tắt hẳn phần mềm Adobe** trước khi cài, rồi mở lại sau khi cài xong.",
+      "Chỉ tải bộ cài từ trang này. Nếu Windows SmartScreen cảnh báo, bấm **More info → Run anyway** (chỉ làm vậy với file tải từ đây).",
+    ],
+    types: [
+      {
+        id: "uxp",
+        name: "Plugin UXP",
+        apps: ["ps"],
+        summary: "Thế hệ plugin mới của Photoshop. Mở từ menu **Plugins**.",
+        steps: [
+          "Giải nén file .zip vừa tải.",
+          "Chuột phải vào `CAI_DAT.bat` → **Run as administrator**, đợi báo cài xong.",
+          "Mở Photoshop → menu **Plugins** → chọn tên công cụ để mở panel.",
+          "Gán phím tắt (nếu công cụ có) theo hướng dẫn trong file `HUONG_DAN.txt` đi kèm.",
+        ],
+        note: "Một số plugin cần đúng phiên bản Photoshop (ví dụ Simple Copy Tool cần Photoshop Beta 27.x). Xem mục Yêu cầu ở trang chi tiết.",
+        uninstall: "Chạy lại bộ cài và chọn gỡ, hoặc xoá thư mục plugin mà bộ cài đã chép vào, rồi khởi động lại Photoshop.",
+      },
+      {
+        id: "cep",
+        name: "Panel CEP",
+        apps: ["ps", "ai"],
+        summary: "Panel mở trong **Window → Extensions** của Photoshop / Illustrator.",
+        steps: [
+          "Chạy file **Setup** trong bộ cài (hoặc chép thư mục panel vào `C:\\Program Files (x86)\\Common Files\\Adobe\\CEP\\extensions`).",
+          "Chạy file `Unlock Plugin Adobe.reg` đi kèm → bấm **Yes** để cho phép panel tự build chạy được.",
+          "Mở Photoshop / Illustrator → **Window → Extensions** (bản mới: **Window → Extensions (Legacy)**) → chọn tên panel.",
+        ],
+        note: "File .reg chỉ bật chế độ cho phép chạy panel chưa ký số (PlayerDebugMode) trong `HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.*`. Chỉ cần chạy một lần trên mỗi máy.",
+        uninstall: "Xoá thư mục của panel trong thư mục `CEP\\extensions` ở trên, rồi khởi động lại phần mềm.",
+      },
+      {
+        id: "scriptui",
+        name: "ScriptUI Panel",
+        apps: ["ae"],
+        summary: "Script dạng panel cho After Effects, mở từ menu **Window**.",
+        steps: [
+          "Chép file `.jsx` / `.jsxbin` vào `C:\\Program Files\\Adobe\\Adobe After Effects <phiên bản>\\Support Files\\Scripts\\ScriptUI Panels`.",
+          "Mở After Effects → **Edit → Preferences → Scripting & Expressions** → bật **Allow Scripts to Write Files and Access Network**.",
+          "Khởi động lại After Effects → menu **Window** → chọn tên panel ở cuối danh sách.",
+        ],
+        note: "Panel có thể kéo thả, gắn vào khung giao diện như các panel khác của After Effects.",
+        uninstall: "Xoá file script trong thư mục ScriptUI Panels ở trên.",
+      },
+    ],
+    troubleshoot: [
+      { q: "Không thấy panel trong Window → Extensions", a: "Chưa chạy file `Unlock Plugin Adobe.reg`, hoặc chạy khi phần mềm đang mở. Chạy lại file .reg, tắt hẳn phần mềm rồi mở lại." },
+      { q: "Panel mở ra nhưng trắng trơn", a: "Đóng panel, khởi động lại phần mềm. Nếu vẫn trắng, kiểm tra phiên bản phần mềm có đúng mục Yêu cầu không, rồi gửi ảnh chụp qua trang Liên hệ." },
+      { q: "Không thấy plugin trong menu Plugins (Photoshop)", a: "Kiểm tra bộ cài đã chạy bằng quyền admin và Photoshop đúng phiên bản yêu cầu. Khởi động lại Photoshop sau khi cài." },
+      { q: "Phím tắt không ăn", a: "Phím tắt có thể đang bị phần mềm khác chiếm. Xem lại hướng dẫn gán phím tắt đi kèm, hoặc đổi sang tổ hợp khác." },
+      { q: "Phần mềm diệt virus chặn bộ cài", a: "Bộ cài .bat / .exe tự build chưa có chữ ký số nên đôi khi bị cảnh báo. Chỉ cho phép khi file được tải từ trang này." },
+    ],
+    update: "Khi có phiên bản mới (xem **Nhật ký cập nhật**), tải bộ cài mới và cài đè lên bản cũ. Thiết lập đã lưu thường được giữ lại.",
+  },
+
+  // ---------------- CÂU HỎI THƯỜNG GẶP ----------------
+  faq: {
+    title: "Câu hỏi thường gặp",
+    lead: "Chưa thấy câu trả lời bạn cần? Gửi câu hỏi qua trang Liên hệ.",
+    groups: [
+      {
+        name: "Chung",
+        items: [
+          { q: "Công cụ có thật sự miễn phí không?", a: "Có. Tất cả công cụ trên trang đều miễn phí, không cần tài khoản, không có bản trả phí ẩn." },
+          { q: "Tôi có được dùng cho công việc thương mại không?", a: "Được. Bạn dùng công cụ để làm sản phẩm cho mình hay cho khách hàng đều được. Chỉ xin đừng bán lại hay đăng lại bộ cài ở nơi khác (xem Điều khoản)." },
+          { q: "Ai làm ra các công cụ này?", a: "QuickForm là dự án cá nhân, tự build và tự dùng trong công việc thiết kế hằng ngày trước khi chia sẻ. Xem thêm ở trang Giới thiệu." },
+        ],
+      },
+      {
+        name: "Cài đặt & tương thích",
+        items: [
+          { q: "Có chạy trên macOS không?", a: "Hiện bộ cài được viết và thử trên Windows. Bản cho macOS chưa có lịch cụ thể." },
+          { q: "Cần phiên bản Adobe nào?", a: "Mỗi công cụ ghi rõ ở mục Yêu cầu trong trang chi tiết. Đa số panel CEP chạy từ bản CC 2019 trở lên; plugin UXP có thể cần bản Photoshop mới." },
+          { q: "Plugin UXP, Panel CEP, ScriptUI khác nhau thế nào?", a: "Đó là 3 cách Adobe cho phép mở rộng phần mềm. Cách cài và nơi mở panel khác nhau, xem chi tiết ở trang Hướng dẫn cài." },
+          { q: "Làm sao cập nhật lên bản mới?", a: "Tải bộ cài mới ở trang chi tiết và cài đè lên bản cũ. Các thay đổi được ghi ở Nhật ký cập nhật." },
+        ],
+      },
+      {
+        name: "An toàn & dữ liệu",
+        items: [
+          { q: "Công cụ có gửi file thiết kế của tôi đi đâu không?", a: "Không. Công cụ chạy trực tiếp trong phần mềm Adobe trên máy bạn và làm việc với file đang mở." },
+          { q: "Vì sao Windows hoặc phần mềm diệt virus cảnh báo?", a: "Bộ cài tự build chưa có chữ ký số trả phí nên có thể bị cảnh báo. Chỉ tải từ trang này; nếu không chắc, hãy liên hệ trước khi chạy." },
+          { q: "File .reg đi kèm làm gì?", a: "Nó bật chế độ cho phép Photoshop / Illustrator chạy panel CEP chưa ký số (PlayerDebugMode). Không thay đổi gì khác trên máy." },
+        ],
+      },
+      {
+        name: "Hỗ trợ",
+        items: [
+          { q: "Gặp lỗi thì báo ở đâu?", a: "Qua trang Liên hệ. Ghi kèm tên công cụ, phiên bản, phần mềm Adobe đang dùng và ảnh chụp lỗi để được xử lý nhanh." },
+          { q: "Tôi muốn đề xuất một công cụ mới?", a: "Rất hoan nghênh. Mô tả việc bạn đang làm tay lặp lại, càng cụ thể càng tốt. Nhiều công cụ ở đây sinh ra từ chính những đề xuất như vậy." },
+        ],
+      },
+    ],
+  },
+
+  // ---------------- LIÊN HỆ ----------------
+  contact: {
+    title: "Liên hệ",
+    lead: "Báo lỗi, góp ý hay đề xuất công cụ mới, chọn kênh tiện cho bạn. Tin nhắn có đủ thông tin sẽ được trả lời nhanh hơn.",
+    // Kênh liên hệ lấy từ SITE.contacts trong products.js
+    channelNote: {
+      Facebook: "Nhắn tin trực tiếp, cập nhật công cụ mới.",
+      TikTok: "Video demo và mẹo dùng công cụ.",
+      GitHub: "Tải bản phát hành, báo lỗi kỹ thuật.",
+    },
+    bugTemplate: [
+      "Tên công cụ và phiên bản (ví dụ: Simple Copy Tool v2.1)",
+      "Phần mềm Adobe và phiên bản (ví dụ: Photoshop Beta 27.2)",
+      "Hệ điều hành (ví dụ: Windows 11)",
+      "Các bước làm dẫn tới lỗi",
+      "Ảnh chụp hoặc video màn hình lúc lỗi",
+    ],
+    ideaTips: [
+      "Bạn đang làm việc gì bằng tay, lặp lại bao nhiêu lần?",
+      "Trên phần mềm nào (Photoshop, Illustrator, After Effects…)?",
+      "Kết quả mong muốn trông thế nào? Gửi kèm file mẫu nếu được.",
+    ],
+  },
+
+  // ---------------- ỦNG HỘ ----------------
+  donate: {
+    eyebrow: "Ủng hộ",
+    title: "Ủng hộ nhà phát triển",
+    lead:
+      "Mọi công cụ trên QuickForm đều miễn phí và sẽ luôn miễn phí. Nếu công cụ giúp bạn tiết kiệm thời gian, một ly cà phê sẽ giúp có thêm thời gian để viết công cụ mới, sửa lỗi và cập nhật cho các phiên bản Adobe mới.",
+    uses: [
+      { icon: "bolt", title: "Công cụ mới", text: "Thêm thời gian để biến những việc lặp lại thành công cụ tiếp theo." },
+      { icon: "shield", title: "Bảo trì & sửa lỗi", text: "Cập nhật khi Adobe ra phiên bản mới, sửa lỗi người dùng báo." },
+      { icon: "chat", title: "Hướng dẫn", text: "Video và bài hướng dẫn tiếng Việt cho từng công cụ." },
+    ],
+    // Điền thông tin thật của bạn vào đây. Mục nào để trống sẽ hiện "Đang cập nhật".
+    //  qr:   đường dẫn ảnh QR, vd "img/qr-bank.png" (bỏ ảnh vào website/img/)
+    //  link: đường dẫn trang ủng hộ (PayPal, Ko-fi, Buy Me a Coffee…)
+    methods: [
+      { name: "Chuyển khoản ngân hàng", note: "Quét mã VietQR bằng app ngân hàng bất kỳ.", bank: "", account: "", holder: "", qr: "" },
+      { name: "Ví MoMo", note: "Quét mã hoặc chuyển tới số điện thoại.", account: "", holder: "", qr: "" },
+      { name: "PayPal / quốc tế", note: "Dành cho bạn ở nước ngoài.", link: "" },
+    ],
+    other: [
+      "**Chia sẻ** trang này cho bạn bè, đồng nghiệp làm thiết kế.",
+      "**Theo dõi** kênh Facebook / TikTok để nhận công cụ mới.",
+      "**Báo lỗi và góp ý** qua trang Liên hệ, giúp công cụ tốt hơn cho mọi người.",
+    ],
+    thanks: "Cảm ơn bạn đã ủng hộ! Mọi đóng góp, dù nhỏ, đều rất có ý nghĩa.",
+  },
+
+  // ---------------- ĐIỀU KHOẢN & QUYỀN RIÊNG TƯ ----------------
+  terms: {
+    title: "Điều khoản & quyền riêng tư",
+    updated: "12/2026",
+    sections: [
+      {
+        h: "Quyền sử dụng",
+        p: [
+          "Bạn được tải và dùng miễn phí các công cụ trên trang này cho mục đích cá nhân và công việc, kể cả công việc thương mại (làm sản phẩm cho mình hoặc cho khách hàng).",
+          "Không bán lại, đăng lại hoặc phân phối lại bộ cài ở nơi khác khi chưa được đồng ý. Hãy chia sẻ đường dẫn tới trang này thay vì chia sẻ file.",
+        ],
+      },
+      {
+        h: "Không bảo hành",
+        p: [
+          "Công cụ được cung cấp nguyên trạng, miễn phí. Dù đã được dùng thử trong công việc thật, không có bảo đảm công cụ luôn chạy đúng trong mọi trường hợp.",
+          "Hãy lưu file trước khi chạy công cụ trên file quan trọng. QuickForm không chịu trách nhiệm cho mất mát dữ liệu phát sinh khi sử dụng.",
+        ],
+      },
+      {
+        h: "Thương hiệu",
+        p: [
+          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. QuickForm là dự án độc lập, không liên kết và không được Adobe bảo trợ. Các ký hiệu Ps / Ai / Ae trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
+        ],
+      },
+      {
+        h: "Quyền riêng tư",
+        p: [
+          "Trang web không có đăng ký tài khoản, không có form thu thập thông tin và không dùng cookie quảng cáo hay công cụ theo dõi.",
+          "Trang chỉ lưu một vài thiết lập nhỏ ngay trên trình duyệt của bạn (ví dụ: ngôn ngữ bạn chọn, đã xem hiệu ứng mở đầu hay chưa). Phông chữ được tải từ Google Fonts; nhà cung cấp hosting có thể ghi nhật ký truy cập cơ bản (địa chỉ IP, thời gian) theo chính sách của họ.",
+          "Các công cụ chạy trên máy bạn và không gửi file thiết kế của bạn đi đâu.",
+        ],
+      },
+      {
+        h: "Thay đổi",
+        p: ["Điều khoản có thể được cập nhật khi trang thay đổi. Ngày cập nhật gần nhất ghi ở đầu trang."],
+      },
+    ],
+  },
+};

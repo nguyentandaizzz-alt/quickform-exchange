@@ -1,0 +1,22 @@
+# QuickForm Exchange
+
+Trang giới thiệu và tải các plugin, panel, script đồ hoạ miễn phí cho Photoshop, Illustrator và After Effects.
+Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không cần build.
+
+## Sửa nội dung
+
+| File | Nội dung |
+|---|---|
+| `products.js` | Danh sách plugin (mục `en` = bản tiếng Anh) và thông tin thương hiệu, liên hệ |
+| `content.js` | Chữ các trang con tiếng Việt: Giới thiệu, Cài đặt, FAQ, Liên hệ, Ủng hộ, Điều khoản |
+| `content-en.js` | Bản tiếng Anh của các trang con |
+| `i18n.js` | Chữ giao diện (nút, menu, nhãn) cho cả hai ngôn ngữ |
+| `intro.js` | Animation logo trên banner (`QF_CONFIG`: tốc độ, thời gian lặp) |
+| `assets/` | Logo, icon và màu thương hiệu QuickForm |
+
+## Chạy thử trên máy
+
+Mở `index.html` qua một web server tĩnh bất kỳ (ví dụ extension Live Server của VS Code).
+
+---
+© Develop Nguyen Tan Dai
