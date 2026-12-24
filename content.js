@@ -41,7 +41,7 @@ window.CONTENT = {
     title: "Hướng dẫn cài đặt",
     lead: "Công cụ QuickForm có 3 loại, mỗi loại cài một kiểu. Xem loại của công cụ ở trang chi tiết (ví dụ: Plugin UXP, Panel CEP, ScriptUI Panel), rồi làm theo phần tương ứng bên dưới.",
     before: [
-      "Hiện các bộ cài được viết cho **Windows 10/11**.",
+      "Đa số bộ cài dành cho **Windows 10/11**. Công cụ nào có bản **Mac** thì trang chi tiết có thêm nút **Tải cho Mac**.",
       "**Tắt hẳn phần mềm Adobe** trước khi cài, rồi mở lại sau khi cài xong.",
       "Chỉ tải bộ cài từ trang này. Nếu Windows SmartScreen cảnh báo, bấm **More info → Run anyway** (chỉ làm vậy với file tải từ đây).",
     ],
@@ -113,7 +113,7 @@ window.CONTENT = {
       {
         name: "Cài đặt & tương thích",
         items: [
-          { q: "Có chạy trên macOS không?", a: "Hiện bộ cài được viết và thử trên Windows. Bản cho macOS chưa có lịch cụ thể." },
+          { q: "Có chạy trên macOS không?", a: "Auto Fill Name v3 có bản cho Mac. Các công cụ khác hiện chỉ có bộ cài Windows." },
           { q: "Cần phiên bản Adobe nào?", a: "Mỗi công cụ ghi rõ ở mục Yêu cầu trong trang chi tiết. Đa số panel CEP chạy từ bản CC 2019 trở lên; plugin UXP có thể cần bản Photoshop mới." },
           { q: "Plugin UXP, Panel CEP, ScriptUI khác nhau thế nào?", a: "Đó là 3 cách Adobe cho phép mở rộng phần mềm. Cách cài và nơi mở panel khác nhau, xem chi tiết ở trang Hướng dẫn cài." },
           { q: "Làm sao cập nhật lên bản mới?", a: "Tải bộ cài mới ở trang chi tiết và cài đè lên bản cũ. Các thay đổi được ghi ở Nhật ký cập nhật." },

@@ -42,7 +42,7 @@ window.CONTENT_EN = {
     title: "Installation guide",
     lead: "QuickForm tools come in 3 types, and each installs a little differently. Check the tool's type on its detail page (UXP Plugin, CEP Panel or ScriptUI Panel), then follow the matching section below.",
     before: [
-      "Installers are currently made for **Windows 10/11**.",
+      "Most installers are for **Windows 10/11**. Tools with a **Mac** version show an extra **Download for Mac** button on their page.",
       "**Fully close the Adobe app** before installing, and reopen it afterwards.",
       "Only download installers from this site. If Windows SmartScreen shows a warning, click **More info → Run anyway** (only for files downloaded here).",
     ],
@@ -114,7 +114,7 @@ window.CONTENT_EN = {
       {
         name: "Installation & compatibility",
         items: [
-          { q: "Does it run on macOS?", a: "Installers are currently written and tested on Windows. There's no set date for macOS yet." },
+          { q: "Does it run on macOS?", a: "Auto Fill Name v3 has a Mac version. The other tools are Windows only for now." },
           { q: "Which Adobe version do I need?", a: "Each tool lists it under Requirements on its detail page. Most CEP panels run on CC 2019 and later; UXP plugins may need a recent Photoshop." },
           { q: "What's the difference between UXP Plugin, CEP Panel and ScriptUI?", a: "They're 3 ways Adobe lets you extend its apps. They install differently and open from different menus. See the Install guide for details." },
           { q: "How do I update to a new version?", a: "Download the new installer from the detail page and install over the old version. Changes are listed in the Changelog." },

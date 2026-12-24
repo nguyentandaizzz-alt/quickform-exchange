@@ -1,5 +1,7 @@
 (function () {
   const P = window.PRODUCTS || [];
+  // Link "#" là chưa có file tải: coi như sắp ra mắt để không hiện nút tải hỏng
+  P.forEach((p) => { if (p.download === "#") p.download = ""; });
   const S0 = window.SITE || {};
   const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects" };
   const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae" };
@@ -185,7 +187,7 @@
     const log = changelogOf(p);
     const yt = (p.video || "").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const dl = p.download
-      ? `<a class="btn primary lg" href="${esc(p.download)}" ${p.download === "#" ? "" : 'target="_blank" rel="noopener"'}>${t("d.download")}</a><small>${t("d.version")} ${esc(p.version)} · ${esc(ty)}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
+      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t(p.downloadMac ? "d.downloadWin" : "d.download")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(ty)}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
     const media = yt
       ? `<div class="video"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy" title="Video ${esc(p.name)}"></iframe></div>`
