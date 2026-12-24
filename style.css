@@ -214,7 +214,9 @@ select {
 .d-main h3:first-child { margin-top: 0; }
 .d-main p { color: var(--text-secondary); font-size: 15px; margin: 0; }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
-.shots img { width: 100%; border-radius: var(--radius-md); border: 1px solid #2a2a2a; aspect-ratio: 16/10; object-fit: cover; }
+.shots a { display: block; }
+.shots a:first-child { grid-column: 1/-1; }
+.shots img { display: block; width: 100%; border-radius: var(--radius-md); border: 1px solid #2a2a2a; aspect-ratio: 16/10; object-fit: cover; }
 .shot-ph {
   grid-column: 1/-1; aspect-ratio: 16/7; border-radius: var(--radius-lg); border: 1px dashed var(--border);
   display: grid; place-items: center; color: var(--text-muted); font-size: 13px;
@@ -463,3 +465,8 @@ body.menu-open .m-nav { display: flex; flex-direction: column; padding: 8px 16px
   .tabs { gap: 20px; overflow-x: auto; }
   .foot-in { flex-wrap: wrap; height: auto; padding: 20px 0; }
 }
+
+/* Hướng dẫn khi bị cảnh báo bảo mật */
+.security { margin: 24px 0; }
+.security p { color: var(--text-secondary); font-size: 14px; margin: 0 0 12px; }
+.security h4 { font-size: 14px; margin: 16px 0 8px; color: var(--brand); }

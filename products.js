@@ -3,7 +3,8 @@
 //  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects
 //  glyph:  hình trong icon: copy | rename | fill | calendar | bolt
 //  download: link tải (sau này trỏ tới GitHub Releases), "" hoặc "#" = sắp ra mắt
-//  downloadMac: link tải bản cho Mac (tuỳ chọn), có thì trang chi tiết hiện thêm nút thứ hai
+//  downloadMac: link tải bản cho Mac (tuỳ chọn), không có thì web ghi "Chỉ có Windows"
+//  installMac: các bước cài trên Mac (đi kèm downloadMac)
 //  images: danh sách ảnh chụp màn hình, vd ["img/sct-1.png"]
 //  video:  link YouTube (tuỳ chọn)
 //  en:     bản tiếng Anh (tagline, description, features, requirements, install,
@@ -131,9 +132,13 @@ window.PRODUCTS = [
     ],
     requirements: "Illustrator CC 2017 trở lên · Windows, macOS · cần Internet",
     install: [
-      "Windows: tải và chạy AutoFillName-v3-Setup.exe, không cần quyền admin. Nếu Windows hiện bảng cảnh báo xanh, bấm More info → Run anyway (chỉ với file tải từ trang này).",
-      "Mac: tải và giải nén file .zip, chuột phải vào file Cai dat… .command → Open → Open. Nếu không có nút Open: System Settings → Privacy & Security → Open Anyway, rồi chạy lại.",
-      "Tắt và mở lại Illustrator → Window → Extensions → Auto Fill Name v3.",
+      "Tắt Illustrator, tải và chạy AutoFillName-v3-Setup.exe. Không cần quyền admin. Nếu bị cảnh báo bảo mật, xem mục ngay bên dưới.",
+      "Mở Illustrator → Window → Extensions → Auto Fill Name v3.",
+    ],
+    installMac: [
+      "Tắt Illustrator, tải AutoFillName-v3-Mac.zip và giải nén, giữ nguyên các file cạnh nhau.",
+      "Mở file Cai dat Auto Fill Name v3.command. Nếu bị cảnh báo bảo mật, xem mục ngay bên dưới.",
+      "Đợi cửa sổ Terminal hiện ĐÃ CÀI XONG! rồi mở Illustrator → Window → Extensions → Auto Fill Name v3.",
     ],
     changelog: [
       { v: "3.0.1", note: "Sửa lỗi Illustrator bị văng khi xem trước, thêm nút bật/tắt xem trước." },
@@ -152,16 +157,20 @@ window.PRODUCTS = [
       ],
       requirements: "Illustrator CC 2017 or later · Windows, macOS · Internet required",
       install: [
-        "Windows: download and run AutoFillName-v3-Setup.exe, no admin rights needed. If Windows shows a blue warning, click More info → Run anyway (only for files from this site).",
-        "Mac: download and unzip the .zip, right-click the Cai dat… .command file → Open → Open. If there is no Open button: System Settings → Privacy & Security → Open Anyway, then run it again.",
-        "Restart Illustrator → Window → Extensions → Auto Fill Name v3.",
+        "Close Illustrator, then download and run AutoFillName-v3-Setup.exe. No admin rights needed. If you get a security warning, see the section below.",
+        "Open Illustrator → Window → Extensions → Auto Fill Name v3.",
+      ],
+      installMac: [
+        "Close Illustrator, download AutoFillName-v3-Mac.zip and unzip it, keeping the files next to each other.",
+        "Open Cai dat Auto Fill Name v3.command. If you get a security warning, see the section below.",
+        "Wait until Terminal shows ĐÃ CÀI XONG! (installed), then open Illustrator → Window → Extensions → Auto Fill Name v3.",
       ],
       changelog: ["Fixed an Illustrator crash during preview and added a preview on/off button."],
     },
     download: "downloads/AutoFillName-v3-Setup.exe",
     downloadMac: "downloads/AutoFillName-v3-Mac.zip",
     video: "",
-    images: [],
+    images: ["img/auto-fill-name-1.jpg", "img/auto-fill-name-2.jpg", "img/auto-fill-name-3.jpg"],
   },
   {
     id: "auto-calendar-vn",
@@ -184,8 +193,8 @@ window.PRODUCTS = [
     ],
     requirements: "Illustrator CC 2019 trở lên · Windows · cần Internet",
     install: [
-      "Tải và chạy AutoCalendarVN-Setup.exe. Nếu Windows hiện bảng cảnh báo xanh, bấm More info → Run anyway (chỉ với file tải từ trang này).",
-      "Tắt và mở lại Illustrator → Window → Extensions → Auto Calendar VN.",
+      "Tắt Illustrator, tải và chạy AutoCalendarVN-Setup.exe. Nếu bị cảnh báo bảo mật, xem mục ngay bên dưới.",
+      "Mở Illustrator → Window → Extensions → Auto Calendar VN.",
     ],
     changelog: [
       { v: "2.4.0", note: "Thêm nút Cập nhật để tải lại bản mới ngay trong panel." },
@@ -205,8 +214,8 @@ window.PRODUCTS = [
       ],
       requirements: "Illustrator CC 2019 or later · Windows · Internet required",
       install: [
-        "Download and run AutoCalendarVN-Setup.exe. If Windows shows a blue warning, click More info → Run anyway (only for files from this site).",
-        "Restart Illustrator → Window → Extensions → Auto Calendar VN.",
+        "Close Illustrator, then download and run AutoCalendarVN-Setup.exe. If you get a security warning, see the section below.",
+        "Open Illustrator → Window → Extensions → Auto Calendar VN.",
       ],
       changelog: [
         "Added an Update button that reloads the latest version inside the panel.",
@@ -215,7 +224,7 @@ window.PRODUCTS = [
     },
     download: "downloads/AutoCalendarVN-Setup.exe",
     video: "",
-    images: [],
+    images: ["img/auto-calendar-vn-1.jpg", "img/auto-calendar-vn-2.jpg", "img/auto-calendar-vn-3.jpg"],
   },
   {
     id: "ntd-panel-ae",

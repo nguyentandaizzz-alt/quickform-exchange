@@ -59,7 +59,7 @@
 
   function card(p) {
     return `<a class="card" href="#/p/${esc(p.id)}">
-      <div class="card-head">${icon(p)}<div><h3>${esc(p.name)}${tag(p)}</h3><div class="by">${esc(typeName(p.type))} · v${esc(p.version)}</div></div></div>
+      <div class="card-head">${icon(p)}<div><h3>${esc(p.name)}${tag(p)}</h3><div class="by">${esc(typeName(p.type))} · v${esc(p.version)} · ${p.downloadMac ? "Windows, Mac" : "Windows"}</div></div></div>
       <p>${esc(L(p, "tagline"))}</p>
       <div class="card-foot"><div class="apps">${appMarks(p.apps)}</div><span class="free">${p.download ? t("free") : t("comingSoon")}</span></div>
     </a>`;
@@ -178,6 +178,17 @@
     view.querySelectorAll(".cat").forEach((b) => b.classList.toggle("on", b.dataset.app ? state.apps.size === 1 && state.apps.has(b.dataset.app) : !state.apps.size));
   }
 
+  // Không có bản Mac thì ghi rõ chỉ có Windows
+  const osName = (p) => (p.downloadMac ? "Windows, macOS" : t("d.winOnly"));
+  // Hướng dẫn khi bị cảnh báo bảo mật (chữ ở install.security trong content.js)
+  function securityBox(mac) {
+    const X = (C().install || {}).security;
+    if (!X) return "";
+    const list = (items) => `<ul>${items.map((s) => `<li>${fmt(s)}</li>`).join("")}</ul>`;
+    return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${fmt(X.lead)}</p>
+      ${mac ? "<h4>Windows</h4>" : ""}${list(X.win)}${mac ? `<h4>Mac</h4>${list(X.mac)}` : ""}</section>`;
+  }
+
   // ---------- Detail ----------
   const GUIDE_ID = { "Plugin UXP": "uxp", "Panel CEP": "cep", "ScriptUI Panel": "scriptui" };
   function renderDetail(id, tab = "overview") {
@@ -187,12 +198,12 @@
     const log = changelogOf(p);
     const yt = (p.video || "").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const dl = p.download
-      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t(p.downloadMac ? "d.downloadWin" : "d.download")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(ty)}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
+      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
     const media = yt
       ? `<div class="video"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy" title="Video ${esc(p.name)}"></iframe></div>`
       : p.images && p.images.length
-        ? `<div class="shots">${p.images.map((s) => `<img src="${esc(s)}" alt="${t("d.shotAlt")} ${esc(p.name)}" loading="lazy">`).join("")}</div>`
+        ? `<div class="shots">${p.images.map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener" title="${t("d.zoom")}"><img src="${esc(s)}" alt="${t("d.shotAlt")} ${esc(p.name)} ${i + 1}"></a>`).join("")}</div>`
         : `<div class="shots"><div class="shot-ph">${t("d.shotPh")}</div></div>`;
     const tabs = [["overview", t("d.tabOverview")], ["install", t("d.tabInstall")], ...(log.length ? [["versions", t("d.tabVersions")]] : [])];
     const body = {
@@ -200,7 +211,9 @@
         <h3>${t("d.about")}</h3><p>${esc(L(p, "description"))}</p>
         ${p.shortcut ? `<h3>${t("d.shortcut")}</h3><p>${p.shortcut.split("·").map((k) => k.trim().split("+").map((x) => `<kbd>${esc(x)}</kbd>`).join(" + ")).join(" &nbsp;&nbsp; ")}</p>` : ""}
         <h3>${t("d.features")}</h3><ul class="feat">${L(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
-      install: `<h3>${t("d.steps")}</h3><ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+      install: `<h3>${t("d.stepsWin")}</h3><ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
+        ${p.installMac ? `<h3>${t("d.stepsMac")}</h3><ol class="steps">${L(p, "installMac").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
+        ${securityBox(!!p.downloadMac)}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
           guide: `<a class="link" href="#/install/${GUIDE_ID[p.type] || ""}">${esc(t("d.guideFor", { type: ty }))}</a>`,
@@ -232,6 +245,7 @@
               <div><dt>${t("d.type")}</dt><dd>${esc(ty)}</dd></div>
               <div><dt>${t("d.price")}</dt><dd style="color:var(--brand)">${t("free")}</dd></div>
               <div><dt>${t("d.compat")}</dt><dd class="compat">${p.apps.map((a) => `<div><span class="appmark ${a}">${ABBR[a]}</span>${APPS[a]}</div>`).join("")}</dd></div>
+              <div><dt>${t("d.os")}</dt><dd>${esc(osName(p))}</dd></div>
               <div><dt>${t("d.req")}</dt><dd>${esc(L(p, "requirements"))}</dd></div>
               <div><dt>${t("d.lang")}</dt><dd>${t("d.langVal")}</dd></div>
             </dl>
@@ -320,6 +334,7 @@
         <h3>${t("install.before")}</h3>
         <ul>${(I.before || []).map((b) => `<li>${fmt(b)}</li>`).join("")}</ul>
       </section>
+      ${securityBox(true)}
       ${types.map((ty) => `
         <section class="p-sec guide" id="g-${ty.id}">
           <div class="guide-head"><span class="apps">${appMarks(ty.apps)}</span><h2>${esc(ty.name)}</h2></div>

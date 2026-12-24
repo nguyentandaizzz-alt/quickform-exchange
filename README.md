@@ -13,6 +13,7 @@ Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không
 | `i18n.js` | Chữ giao diện (nút, menu, nhãn) cho cả hai ngôn ngữ |
 | `intro.js` | Animation logo trên banner (`QF_CONFIG`: tốc độ, thời gian lặp) |
 | `downloads/` | File cài nhỏ của plugin (file lớn thì để ở GitHub Releases) |
+| `img/` | Ảnh chụp màn hình của từng plugin |
 | `assets/` | Logo, icon và màu thương hiệu QuickForm |
 
 ## Chạy thử trên máy

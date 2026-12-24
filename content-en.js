@@ -44,8 +44,24 @@ window.CONTENT_EN = {
     before: [
       "Most installers are for **Windows 10/11**. Tools with a **Mac** version show an extra **Download for Mac** button on their page.",
       "**Fully close the Adobe app** before installing, and reopen it afterwards.",
-      "Only download installers from this site. If Windows SmartScreen shows a warning, click **More info → Run anyway** (only for files downloaded here).",
+      "Only download installers from this site. If your computer says a file isn't safe, see **Security warnings when installing** below.",
     ],
+    security: {
+      title: "Security warnings when installing",
+      lead: "QuickForm installers don't have a paid code-signing certificate, so your computer may warn you. Only follow these steps for files you downloaded from this site.",
+      win: [
+        "**Your browser holds the file:** open the downloads list and choose **Keep**.",
+        "**Blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**.",
+        "**No Run anyway button:** right-click the file → **Properties** → tick **Unblock** → **OK**, then open it again.",
+        "**Smart App Control on Windows 11 blocks it completely:** it can't be bypassed for a single file. Don't turn it off just to install a plugin. Use another computer or contact QuickForm.",
+        "**Your antivirus deletes or quarantines the file:** don't turn your antivirus off. Send a screenshot of the warning through the Contact page so it can be checked.",
+      ],
+      mac: [
+        "**macOS 15 or later:** open the installer once and click **Done**. Go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and enter your Mac password.",
+        "**macOS 14 or earlier:** right-click the installer → **Open** → **Open**.",
+        "**No Open Anyway button:** open the installer once more, then go back to Privacy & Security.",
+      ],
+    },
     types: [
       {
         id: "uxp",
@@ -93,7 +109,7 @@ window.CONTENT_EN = {
       { q: "The panel opens but is completely blank", a: "Close the panel and restart the app. If it's still blank, check your app version against Requirements, then send a screenshot via the Contact page." },
       { q: "The plugin isn't in the Plugins menu (Photoshop)", a: "Make sure the installer ran as administrator and that Photoshop matches the required version. Restart Photoshop after installing." },
       { q: "The keyboard shortcut doesn't work", a: "Another program may already use that shortcut. Review the included shortcut guide, or switch to a different combination." },
-      { q: "My antivirus blocks the installer", a: "Self-built .bat / .exe installers aren't code-signed, so they're sometimes flagged. Only allow them if the file was downloaded from this site." },
+      { q: "My antivirus blocks the installer", a: "Our installers aren't code-signed, so they're sometimes flagged. Don't turn your antivirus off. Follow **Security warnings when installing** above." },
     ],
     update: "When a new version is out (see the **Changelog**), download the new installer and install over the old one. Saved settings are usually kept.",
   },

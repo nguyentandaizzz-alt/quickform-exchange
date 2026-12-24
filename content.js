@@ -43,8 +43,24 @@ window.CONTENT = {
     before: [
       "Đa số bộ cài dành cho **Windows 10/11**. Công cụ nào có bản **Mac** thì trang chi tiết có thêm nút **Tải cho Mac**.",
       "**Tắt hẳn phần mềm Adobe** trước khi cài, rồi mở lại sau khi cài xong.",
-      "Chỉ tải bộ cài từ trang này. Nếu Windows SmartScreen cảnh báo, bấm **More info → Run anyway** (chỉ làm vậy với file tải từ đây).",
+      "Chỉ tải bộ cài từ trang này. Nếu máy báo không an toàn, xem mục **Bị cảnh báo bảo mật khi cài** bên dưới.",
     ],
+    security: {
+      title: "Bị cảnh báo bảo mật khi cài",
+      lead: "Bộ cài QuickForm chưa có chữ ký số trả phí nên máy có thể cảnh báo. Chỉ làm các bước dưới đây với file bạn tải từ trang này.",
+      win: [
+        "**Trình duyệt giữ file lại:** mở danh sách tải xuống, chọn **Keep** (Giữ lại).",
+        "**Bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).",
+        "**Không thấy nút Run anyway:** chuột phải vào file → **Properties** → tick **Unblock** → **OK**, rồi mở lại.",
+        "**Smart App Control trên Windows 11 chặn hẳn:** tính năng này không cho bỏ qua từng file. Đừng tắt nó chỉ để cài plugin, hãy dùng máy khác hoặc nhắn QuickForm.",
+        "**Phần mềm diệt virus xoá hoặc cách ly file:** đừng tắt phần mềm diệt virus. Chụp lại cảnh báo và gửi qua trang Liên hệ để kiểm tra.",
+      ],
+      mac: [
+        "**macOS 15 trở lên:** mở file cài một lần, bấm **Done**. Vào **System Settings → Privacy & Security**, kéo xuống, bấm **Open Anyway** rồi nhập mật khẩu máy.",
+        "**macOS 14 trở xuống:** chuột phải vào file cài → **Open** → **Open**.",
+        "**Không thấy nút Open Anyway:** mở lại file cài một lần nữa rồi quay lại trang Privacy & Security.",
+      ],
+    },
     types: [
       {
         id: "uxp",
@@ -92,7 +108,7 @@ window.CONTENT = {
       { q: "Panel mở ra nhưng trắng trơn", a: "Đóng panel, khởi động lại phần mềm. Nếu vẫn trắng, kiểm tra phiên bản phần mềm có đúng mục Yêu cầu không, rồi gửi ảnh chụp qua trang Liên hệ." },
       { q: "Không thấy plugin trong menu Plugins (Photoshop)", a: "Kiểm tra bộ cài đã chạy bằng quyền admin và Photoshop đúng phiên bản yêu cầu. Khởi động lại Photoshop sau khi cài." },
       { q: "Phím tắt không ăn", a: "Phím tắt có thể đang bị phần mềm khác chiếm. Xem lại hướng dẫn gán phím tắt đi kèm, hoặc đổi sang tổ hợp khác." },
-      { q: "Phần mềm diệt virus chặn bộ cài", a: "Bộ cài .bat / .exe tự build chưa có chữ ký số nên đôi khi bị cảnh báo. Chỉ cho phép khi file được tải từ trang này." },
+      { q: "Phần mềm diệt virus chặn bộ cài", a: "Bộ cài chưa có chữ ký số nên đôi khi bị cảnh báo. Đừng tắt phần mềm diệt virus. Làm theo mục **Bị cảnh báo bảo mật khi cài** ở trên." },
     ],
     update: "Khi có phiên bản mới (xem **Nhật ký cập nhật**), tải bộ cài mới và cài đè lên bản cũ. Thiết lập đã lưu thường được giữ lại.",
   },
