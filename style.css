@@ -3,7 +3,7 @@
   --wrap: 1240px;
   --radius-xl: 20px;
   --shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.35);
-  --ps: #31a8ff; --ai: #ff9a00; --ae: #9999ff;
+  --ps: #31a8ff; --ai: #ff9a00; --ae: #9999ff; --cc: #e8f1ee;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -133,7 +133,7 @@ button { font: inherit; }
 /* Banner luôn chạy animation, kể cả khi máy bật "giảm chuyển động" (theo yêu cầu). */
 
 /* ---------- Category strip ---------- */
-.cats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 0; }
+.cats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 20px 0 0; }
 .cat {
   display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: var(--radius-lg);
   background: var(--bg-panel); border: 1px solid #2a2a2a; cursor: pointer; text-align: left; color: inherit;
@@ -184,7 +184,7 @@ select {
   display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 700;
   background: #111; border: 1px solid currentColor;
 }
-.appmark.ps { color: var(--ps); } .appmark.ai { color: var(--ai); } .appmark.ae { color: var(--ae); }
+.appmark.ps { color: var(--ps); } .appmark.ai { color: var(--ai); } .appmark.ae { color: var(--ae); } .appmark.cc { color: var(--cc); }
 .free { font-size: 12px; font-weight: 600; color: var(--brand); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
 .tag { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
 .tag.new { background: var(--accent); color: var(--on-accent); }

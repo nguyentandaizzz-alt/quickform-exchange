@@ -3,8 +3,8 @@
   // Link "#" là chưa có file tải: coi như sắp ra mắt để không hiện nút tải hỏng
   P.forEach((p) => { if (p.download === "#") p.download = ""; });
   const S0 = window.SITE || {};
-  const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects" };
-  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae" };
+  const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects", cc: "CapCut" };
+  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae", cc: "Cc" };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const view = $("#view");
@@ -42,6 +42,7 @@
     calendar: '<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><rect x="80" y="88" width="96" height="86" rx="10"/><path d="M80 114h96M104 76v22M152 76v22"/></g><g fill="#fff"><circle cx="106" cy="136" r="6"/><circle cx="128" cy="136" r="6"/><circle cx="150" cy="136" r="6"/><circle cx="106" cy="156" r="6"/><circle cx="128" cy="156" r="6"/></g>',
     bolt: '<path d="M140 74 L96 136 h30 l-10 48 46-64 h-30z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>',
   };
+  GLYPHS.wave = '<g stroke="#fff" stroke-width="10" stroke-linecap="round"><path d="M96 109v36M117 89v78M139 99v58M160 112v30"/></g>';
   // Glyph có animation (dùng cho banner). Chuyển động nằm trong style.css (.ga-*)
   const GLYPHS_ANIM = {
     copy: '<g fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"><rect x="84" y="78" width="66" height="78" rx="10"/><rect class="ga-copy" x="108" y="102" width="66" height="78" rx="10" fill="#16945F"/></g><circle class="ga-flash" cx="174" cy="180" r="12" fill="#A7F3D0"/>',
@@ -180,29 +181,33 @@
 
   // Các bước cài kèm hình (hình vẽ trong guide-art.js). arts: tên hình theo thứ tự bước
   const ZIP_ARTS = ["extract", "folder", "copy", "open"];
+  const APP_ARTS = ["extract", "runExe", "smartscreen"];
   const MAC_ARTS = ["macUnzip", "macRun", "macDone"];
   const art = (name, o) => (window.GuideArt ? GuideArt(name, Object.assign({ app: t("install.anyApp"), host: "Photoshop / Illustrator", zip: "plugin.zip", lang }, o)) : "");
   const picSteps = (items, arts, o) => `<ol class="steps pics">${items.map((s, i) => `<li>${art(arts[i], o)}<span>${fmt(s)}</span></li>`).join("")}</ol>`;
-  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop() });
-  const isZipPanel = (p) => p.type === "Panel CEP" && /\.zip$/.test(p.download || "") && L(p, "install").length === ZIP_ARTS.length;
+  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop(), exe: p.type === "App Windows" });
+  const artsFor = (p) => {
+    const arts = { "Panel CEP": ZIP_ARTS, "App Windows": APP_ARTS }[p.type];
+    return arts && /\.zip$/.test(p.download || "") && L(p, "install").length === arts.length ? arts : null;
+  };
 
   // Không có bản Mac thì ghi rõ chỉ có Windows
   const osName = (p) => (p.downloadMac ? "Windows, macOS" : t("d.winOnly"));
   // Hướng dẫn khi bị cảnh báo bảo mật (chữ ở install.security trong content.js)
-  // Hình đặt trên, chữ chi tiết ở dưới. Cảnh báo SmartScreen chỉ hiện ở trang có file .exe (o trống = trang chung)
+  // Hình đặt trên, chữ chi tiết ở dưới. Cảnh báo SmartScreen chỉ hiện ở trang ứng dụng có file .exe (o trống = trang chung)
   function securityBox(mac, o) {
     const X = (C().install || {}).security;
     if (!X) return "";
     const list = (a) => `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
     const fig = (name, i) => `<figure>${art(name, o)}<figcaption>${esc(X.pics[i])}</figcaption></figure>`;
-    const exe = !o || /\.exe$/i.test(o.zip);
+    const exe = !o || o.exe;
     return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${esc(X.lead)}</p>
       <h4>Windows</h4><div class="sec-pics">${fig("chrome", 0)}${fig("unblock", 1)}${exe ? fig("smartscreen", 3) : ""}</div>${list(X.win)}
       ${mac ? `<h4>Mac</h4><div class="sec-pics">${fig("macAllow", 2)}</div>${list(X.mac)}` : ""}</section>`;
   }
 
   // ---------- Detail ----------
-  const GUIDE_ID = { "Plugin UXP": "uxp", "Panel CEP": "cep", "ScriptUI Panel": "scriptui" };
+  const GUIDE_ID = { "Plugin UXP": "uxp", "Panel CEP": "cep", "ScriptUI Panel": "scriptui", "App Windows": "app" };
   function renderDetail(id, tab = "overview") {
     const p = P.find((x) => x.id === id);
     if (!p) { location.hash = "#/"; return; }
@@ -228,7 +233,7 @@
         ${p.shortcut ? `<h3>${t("d.shortcut")}</h3><p>${p.shortcut.split("·").map((k) => k.trim().split("+").map((x) => `<kbd>${esc(x)}</kbd>`).join(" + ")).join(" &nbsp;&nbsp; ")}</p>` : ""}
         <h3>${t("d.features")}</h3><ul class="feat">${L(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
       install: `${securityBox(!!p.downloadMac, artOf(p, p.download))}
-        <h3>${t("d.stepsWin")}</h3>${isZipPanel(p) ? picSteps(L(p, "install"), ZIP_ARTS, artOf(p, p.download)) : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
+        <h3>${t("d.stepsWin")}</h3>${artsFor(p) ? picSteps(L(p, "install"), artsFor(p), artOf(p, p.download)) : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
         ${p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : ""}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
@@ -359,7 +364,7 @@
         <section class="p-sec guide" id="g-${ty.id}">
           <div class="guide-head"><span class="apps">${appMarks(ty.apps)}</span><h2>${esc(ty.name)}</h2></div>
           <p class="muted">${fmt(ty.summary)}</p>
-          ${ty.id === "cep" ? picSteps(ty.steps, ZIP_ARTS) : `<ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>`}
+          ${ty.id === "cep" ? picSteps(ty.steps, ZIP_ARTS) : ty.id === "app" ? picSteps(ty.steps, APP_ARTS, { zip: "app.zip", app: "App" }) : `<ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>`}
           ${ty.note ? `<p class="hint">${fmt(ty.note)}</p>` : ""}
           ${ty.uninstall ? `<details class="faq"><summary>${t("install.uninstall")}</summary><p>${fmt(ty.uninstall)}</p></details>` : ""}
         </section>`).join("")}

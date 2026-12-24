@@ -54,7 +54,7 @@ window.CONTENT = {
         "**Edge chặn file:** nhấn **Ctrl+J**, bấm **⋯** cạnh file → **Keep** (Giữ lại) → **Show more** → **Keep anyway**.",
         "**Trình duyệt báo file nguy hiểm hoặc có virus:** dừng lại, đừng mở file. Chụp màn hình gửi qua trang Liên hệ.",
         "**Giải nén bị Windows chặn:** chuột phải vào file .zip → **Properties** → tick **Unblock** → **OK**, rồi giải nén lại.",
-        "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Gói .zip mới không có bước này.",
+        "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Chỉ gặp với ứng dụng có file .exe, như CapCut Packer.",
         "**Phần mềm diệt virus xoá hoặc cách ly file:** đừng tắt phần mềm diệt virus. Chụp lại cảnh báo và gửi qua trang Liên hệ để kiểm tra.",
       ],
       mac: [
@@ -104,6 +104,19 @@ window.CONTENT = {
         ],
         note: "Panel có thể kéo thả, gắn vào khung giao diện như các panel khác của After Effects.",
         uninstall: "Xoá file script trong thư mục ScriptUI Panels ở trên.",
+      },
+      {
+        id: "app",
+        name: "Ứng dụng Windows",
+        apps: ["cc"],
+        summary: "Phần mềm chạy riêng trên Windows, không cần mở trong Photoshop hay Illustrator.",
+        steps: [
+          "Chuột phải vào file .zip vừa tải → **Extract All** (Giải nén tất cả).",
+          "Mở thư mục vừa giải nén, bấm đúp file **.exe** để chạy.",
+          "Windows hiện bảng xanh thì bấm **Thông tin thêm** → **Vẫn chạy**. Chỉ làm vậy với file tải từ trang này.",
+        ],
+        note: "Đừng chạy file .exe ngay trong gói .zip chưa giải nén.",
+        uninstall: "Xoá file .exe là xong, trừ khi trang của ứng dụng ghi cách gỡ khác.",
       },
     ],
     troubleshoot: [
@@ -230,7 +243,7 @@ window.CONTENT = {
       {
         h: "Thương hiệu",
         p: [
-          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. QuickForm là dự án độc lập, không liên kết và không được Adobe bảo trợ. Các ký hiệu Ps / Ai / Ae trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
+          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. CapCut là thương hiệu của chủ sở hữu tương ứng. QuickForm là dự án độc lập, không liên kết và không được các hãng này bảo trợ. Các ký hiệu Ps / Ai / Ae / Cc trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
         ],
       },
       {

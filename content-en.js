@@ -55,7 +55,7 @@ window.CONTENT_EN = {
         "**Edge blocks the file:** press **Ctrl+J**, click **⋯** next to the file → **Keep** → **Show more** → **Keep anyway**.",
         "**Your browser says the file is dangerous or has a virus:** stop and don't open it. Send a screenshot through the Contact page.",
         "**Windows blocks extracting:** right-click the .zip → **Properties** → tick **Unblock** → **OK**, then extract again.",
-        "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. The new .zip packages don't have this step.",
+        "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. Only apps that come as an .exe show this, such as CapCut Packer.",
         "**Your antivirus deletes or quarantines the file:** don't turn your antivirus off. Send a screenshot of the warning through the Contact page so it can be checked.",
       ],
       mac: [
@@ -105,6 +105,19 @@ window.CONTENT_EN = {
         ],
         note: "The panel can be docked into the workspace like any other After Effects panel.",
         uninstall: "Delete the script file from the ScriptUI Panels folder above.",
+      },
+      {
+        id: "app",
+        name: "Windows app",
+        apps: ["cc"],
+        summary: "Standalone Windows software that doesn't run inside Photoshop or Illustrator.",
+        steps: [
+          "Right-click the downloaded .zip → **Extract All**.",
+          "Open the extracted folder and double-click the **.exe** file.",
+          "If Windows shows a blue window, click **More info** → **Run anyway**. Only do this with files downloaded from this site.",
+        ],
+        note: "Don't run the .exe from inside the unextracted .zip.",
+        uninstall: "Delete the .exe file, unless the app's page says otherwise.",
       },
     ],
     troubleshoot: [
@@ -226,7 +239,7 @@ window.CONTENT_EN = {
       {
         h: "Trademarks",
         p: [
-          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. QuickForm is an independent project, not affiliated with or endorsed by Adobe. The Ps / Ai / Ae marks on this site only indicate which app a tool runs in.",
+          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. CapCut is a trademark of its respective owner. QuickForm is an independent project, not affiliated with or endorsed by these companies. The Ps / Ai / Ae / Cc marks on this site only indicate which app a tool runs in.",
         ],
       },
       {

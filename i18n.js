@@ -14,7 +14,7 @@ window.I18N = {
     "search.ph": "Tìm plugin, panel, script…", "search.aria": "Tìm plugin",
     "foot.products": "Sản phẩm", "foot.support": "Hỗ trợ",
 
-    "type.Plugin UXP": "Plugin UXP", "type.Panel CEP": "Panel CEP", "type.ScriptUI Panel": "ScriptUI Panel",
+    "type.App Windows": "Ứng dụng Windows", "type.Plugin UXP": "Plugin UXP", "type.Panel CEP": "Panel CEP", "type.ScriptUI Panel": "ScriptUI Panel",
     "tag.new": "Mới", "tag.soon": "Sắp ra mắt",
     "free": "Miễn phí", "comingSoon": "Sắp có", "tools": "công cụ", "all": "Tất cả",
 
@@ -61,7 +61,7 @@ window.I18N = {
     "search.ph": "Search plugins, panels, scripts…", "search.aria": "Search plugins",
     "foot.products": "Products", "foot.support": "Support",
 
-    "type.Plugin UXP": "UXP Plugin", "type.Panel CEP": "CEP Panel", "type.ScriptUI Panel": "ScriptUI Panel",
+    "type.App Windows": "Windows app", "type.Plugin UXP": "UXP Plugin", "type.Panel CEP": "CEP Panel", "type.ScriptUI Panel": "ScriptUI Panel",
     "tag.new": "New", "tag.soon": "Coming soon",
     "free": "Free", "comingSoon": "Soon", "tools": "tools", "all": "All",
 

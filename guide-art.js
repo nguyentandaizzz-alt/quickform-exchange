@@ -1,7 +1,7 @@
 // ============================================================
 //  HÌNH MINH HOẠ TỪNG BƯỚC CÀI (vẽ bằng SVG, tự đổi tên plugin và ngôn ngữ)
 //  Dùng: GuideArt("extract", { app: "Auto Calendar VN", host: "Illustrator", zip: "abc.zip", lang: "vi" })
-//  Các hình: extract, folder, copy, open, chrome, unblock, smartscreen, macUnzip, macRun, macDone, macAllow
+//  Các hình: extract, folder, copy, open, chrome, unblock, runExe, smartscreen, macUnzip, macRun, macDone, macAllow
 // ============================================================
 (function () {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -47,6 +47,7 @@
       [["1", 395, 74], ["2", 459, 101], ["3", 196, 198]].map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#10b981"/>${T(x, y + 4.500, n, { a: "middle", w: 700, c: "#06281b" })}`).join(""),
     unblock: (o, v) => win(74, 18, 332, 234, short(o.zip, 24) + " Properties") + T(92, 74, "General", { w: 600 }) + `<path d="M92 82h52" stroke="#0f7a52" stroke-width="2.500"/>` + zip(94, 98, .9) + T(152, 120, short(o.zip, 30)) +
       T(92, 164, "Security:", { z: 12 }) + T(152, 164, v ? "File này tải từ máy khác…" : "This file came from another computer…", { z: 12, c: "#5a6a63" }) + ring(146, 174, 100, 28) + R(156, 181, 14, 14, "#0f7a52", 3) + `<path d="M159 188l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>` + T(178, 193, "Unblock", { w: 600 }) + btn(302, 214, 84, "OK", 1) + cursor(360, 228),
+    runExe: (o, v) => win(24, 28, 432, 214, v ? "Đã giải nén" : "Extracted") + file(96, 92, "TXT", 1.3) + T(119, 176, "HUONG DAN.txt", { z: 12, a: "middle" }) + ring(222, 74, 186, 118) + R(285, 86, 60, 60, "#0c211a", 14, 'stroke="#34d399" stroke-width="2.500"') + `<path d="M300 108v16M310 100v32M320 104v24M330 109v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/>` + T(315, 176, short(o.app.replace(/ /g, ""), 22) + ".exe", { z: 12.500, a: "middle", w: 600 }) + cursor(338, 128) + T(315, 218, v ? "Bấm đúp để mở" : "Double-click to open", { a: "middle", c: "#0f6b47", w: 600 }),
     smartscreen: (o, v) => R(60, 22, 360, 226, "#0b5cad", 4, 'filter="url(#ga-sh)"') + T(82, 60, v ? "Windows đã bảo vệ PC của bạn" : "Windows protected your PC", { z: 18, w: 600, c: "#fff" }) + T(82, 90, v ? "SmartScreen đã chặn một ứng dụng lạ." : "SmartScreen stopped an unknown app.", { z: 12.500, c: "#dbeafe" }) +
       ring(76, 104, v ? 124 : 82, 28) + T(84, 123, v ? "Thông tin thêm" : "More info", { z: 13, w: 600, c: "#fff" }) + ring(180, 200, 114, 36) + R(185, 205, 104, 26, "#fff", 2) + T(237, 222, v ? "Vẫn chạy" : "Run anyway", { z: 12.500, a: "middle", w: 600 }) + R(302, 205, 104, 26, "none", 2, 'stroke="#fff"') + T(354, 222, v ? "Không chạy" : "Don't run", { z: 12.500, a: "middle", c: "#fff" }) + cursor(268, 220) +
       [["1", v ? 212 : 170, 118], ["2", 180, 200]].map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#10b981"/>${T(x, y + 4.500, n, { a: "middle", w: 700, c: "#06281b" })}`).join(""),

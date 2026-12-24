@@ -1,7 +1,7 @@
 // ============================================================
 //  DANH SÁCH SẢN PHẨM — sửa file này để thêm / bớt plugin.
-//  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects
-//  glyph:  hình trong icon: copy | rename | fill | calendar | bolt
+//  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects | "cc" CapCut
+//  glyph:  hình trong icon: copy | rename | fill | calendar | bolt | wave
 //  download: link tải (sau này trỏ tới GitHub Releases), "" hoặc "#" = sắp ra mắt
 //  downloadMac: link tải bản cho Mac (tuỳ chọn), không có thì web ghi "Chỉ có Windows"
 //  installMac: các bước cài trên Mac (đi kèm downloadMac)
@@ -13,6 +13,56 @@
 //          thì trang tiếng Anh tự dùng tiếng Việt.
 // ============================================================
 window.PRODUCTS = [
+  {
+    id: "capcut-packer",
+    name: "CapCut Packer",
+    version: "1.0.0",
+    apps: ["cc"],
+    type: "App Windows",
+    glyph: "wave",
+    status: "new",
+    tagline: "Đóng gói dự án CapCut PC thành một file .zip rồi mở lại trên máy khác, đủ media và font chữ.",
+    description:
+      "Chuyển dự án CapCut sang máy khác hay bị báo mất file. CapCut Packer gom video, ảnh, âm thanh đang dùng trên timeline cùng font cài ngoài vào một file .zip. Trên máy mới, app giải nén và nối lại đường dẫn để bạn mở CapCut lên làm tiếp. Nhớ tắt CapCut trước khi đóng gói hoặc import.",
+    features: [
+      "Chỉ lấy media thật sự dùng trên timeline, kể cả trong clip ghép (compound clip)",
+      "Kèm font chữ cài ngoài, hỏi bạn trước khi cài trên máy mới",
+      "Báo rõ file gốc nào bị thiếu trước khi đóng gói",
+      "Tự nối lại đường dẫn media khi import, trùng tên dự án thì hỏi cách xử lý",
+      "Bỏ qua proxy, file tạm và tài nguyên tải từ kho CapCut cho gói nhẹ hơn",
+      "Giao diện tiếng Việt và tiếng Anh",
+    ],
+    requirements: "Windows 10 / 11 64-bit · CapCut PC",
+    install: [
+      "Tải file .zip (khoảng 50 MB), chuột phải → Extract All (Giải nén tất cả).",
+      "Mở thư mục vừa giải nén, bấm đúp CapCutPacker.exe. App chạy ngay, không cần cài.",
+      "Windows hiện bảng xanh thì bấm Thông tin thêm → Vẫn chạy. Chỉ làm vậy với file tải từ trang này.",
+    ],
+    changelog: [{ v: "1.0.0", note: "Bản phát hành đầu tiên." }],
+    en: {
+      tagline: "Pack a CapCut PC project into one .zip and open it on another computer with its media and fonts.",
+      description:
+        "Moving a CapCut project to another computer often ends in missing files. CapCut Packer collects the video, images and audio used on the timeline, plus externally installed fonts, into one .zip. On the new computer it extracts everything and relinks the paths so you can carry on in CapCut. Close CapCut before packing or importing.",
+      features: [
+        "Takes only the media used on the timeline, including inside compound clips",
+        "Includes externally installed fonts and asks before installing them on the new computer",
+        "Lists missing source files before packing",
+        "Relinks media on import and asks what to do when a project name already exists",
+        "Skips proxies, temporary files and CapCut library assets to keep the package small",
+        "Vietnamese and English interface",
+      ],
+      requirements: "Windows 10 / 11 64-bit · CapCut PC",
+      install: [
+        "Download the .zip (about 50 MB), then right-click → Extract All.",
+        "Open the extracted folder and double-click CapCutPacker.exe. It runs right away, no installation needed.",
+        "If Windows shows a blue window, click More info → Run anyway. Only do this with files downloaded from this site.",
+      ],
+      changelog: ["First release."],
+    },
+    download: "downloads/CapCutPacker-Windows.zip",
+    video: "",
+    images: ["img/capcut-packer-1.jpg", "img/capcut-packer-2.jpg"],
+  },
   {
     id: "simple-copy-tool",
     name: "Simple Copy Tool",
