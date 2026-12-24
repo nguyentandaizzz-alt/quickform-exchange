@@ -16,6 +16,8 @@ Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không
 | `img/` | Ảnh chụp màn hình của từng plugin |
 | `assets/` | Logo, icon và màu thương hiệu QuickForm |
 
+> Mỗi lần sửa file `.js` hoặc `.css`, đổi số sau `?v=` trong `index.html` để người xem nhận bản mới ngay.
+
 ## Chạy thử trên máy
 
 Mở `index.html` qua một web server tĩnh bất kỳ (ví dụ extension Live Server của VS Code).

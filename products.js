@@ -5,6 +5,7 @@
 //  download: link tải (sau này trỏ tới GitHub Releases), "" hoặc "#" = sắp ra mắt
 //  downloadMac: link tải bản cho Mac (tuỳ chọn), không có thì web ghi "Chỉ có Windows"
 //  installMac: các bước cài trên Mac (đi kèm downloadMac)
+//  demo:   video ngắn chạy lặp ở đầu trang (.mp4, kèm ảnh bìa cùng tên đuôi .jpg)
 //  images: danh sách ảnh chụp màn hình, vd ["img/sct-1.png"]
 //  video:  link YouTube (tuỳ chọn)
 //  en:     bản tiếng Anh (tagline, description, features, requirements, install,
@@ -170,6 +171,7 @@ window.PRODUCTS = [
     download: "downloads/AutoFillName-v3-Setup.exe",
     downloadMac: "downloads/AutoFillName-v3-Mac.zip",
     video: "",
+    demo: "img/auto-fill-name-demo.mp4",
     images: ["img/auto-fill-name-1.jpg", "img/auto-fill-name-2.jpg", "img/auto-fill-name-3.jpg"],
   },
   {
@@ -224,6 +226,7 @@ window.PRODUCTS = [
     },
     download: "downloads/AutoCalendarVN-Setup.exe",
     video: "",
+    demo: "img/auto-calendar-vn-demo.mp4",
     images: ["img/auto-calendar-vn-1.jpg", "img/auto-calendar-vn-2.jpg", "img/auto-calendar-vn-3.jpg"],
   },
   {

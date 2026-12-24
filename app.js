@@ -200,10 +200,14 @@
     const dl = p.download
       ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const demo = p.demo
+      ? `<video class="demo" src="${esc(p.demo)}" poster="${esc(p.demo.replace(/\.mp4$/, ".jpg"))}" muted loop playsinline ${still ? "controls" : "autoplay"} aria-label="${t("d.demo")} ${esc(p.name)}"></video>`
+      : "";
     const media = yt
       ? `<div class="video"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen loading="lazy" title="Video ${esc(p.name)}"></iframe></div>`
       : p.images && p.images.length
-        ? `<div class="shots">${p.images.map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener" title="${t("d.zoom")}"><img src="${esc(s)}" alt="${t("d.shotAlt")} ${esc(p.name)} ${i + 1}"></a>`).join("")}</div>`
+        ? `${demo}<div class="shots${demo ? " thumbs" : ""}">${p.images.map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener" title="${t("d.zoom")}"><img src="${esc(s)}" alt="${t("d.shotAlt")} ${esc(p.name)} ${i + 1}"></a>`).join("")}</div>`
         : `<div class="shots"><div class="shot-ph">${t("d.shotPh")}</div></div>`;
     const tabs = [["overview", t("d.tabOverview")], ["install", t("d.tabInstall")], ...(log.length ? [["versions", t("d.tabVersions")]] : [])];
     const body = {
@@ -253,6 +257,8 @@
         </div>
       </div>
       ${related.length ? `<section class="wrap related"><h2>${t("d.related")}</h2><div class="grid">${related.map(card).join("")}</div></section>` : ""}`;
+    const vid = $(".demo");
+    if (vid && !vid.controls) { vid.muted = true; vid.onclick = () => (vid.paused ? vid.play() : vid.pause()); }
     view.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { renderDetail(id, b.dataset.tab); }));
   }
 
