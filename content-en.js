@@ -48,10 +48,9 @@ window.CONTENT_EN = {
     ],
     security: {
       title: "Security warnings when installing",
-      pics: ["Chrome blocks the download: click 1, 2, 3", "Windows blocks extracting: tick Unblock", "Mac blocks the installer: click Open Anyway", "Windows blocks an .exe: click More info, then Run anyway"],
+      pics: ["Windows blocks extracting: tick Unblock", "Mac blocks the installer: click Open Anyway", "Windows blocks an .exe: click More info, then Run anyway", "Windows asks before opening the .bat: click Run"],
       lead: "QuickForm files don't have a paid certificate, so your computer may warn you. Only follow these steps for files you downloaded from this site.",
       win: [
-        "**Chrome says \"Suspicious download blocked\":** click the download icon at the top right, click the **›** arrow next to the file name, then choose **Download suspicious file** or **Keep**. If there is no such button, press **Ctrl+J** and click **⋮** next to the file.",
         "**Edge blocks the file:** press **Ctrl+J**, click **⋯** next to the file → **Keep** → **Show more** → **Keep anyway**.",
         "**Your browser says the file is dangerous or has a virus:** stop and don't open it. Send a screenshot through the Contact page.",
         "**Windows blocks extracting:** right-click the .zip → **Properties** → tick **Unblock** → **OK**, then extract again.",
@@ -166,7 +165,7 @@ window.CONTENT_EN = {
         items: [
           { q: "Do the tools send my design files anywhere?", a: "No. The tools run inside your Adobe app on your computer and only work with the file you have open." },
           { q: "Why does Windows or my antivirus show a warning?", a: "QuickForm installers don't have a paid code-signing certificate, so they can be flagged. Only download from this site, and get in touch first if you're unsure." },
-          { q: "Why do I copy a folder instead of running an installer?", a: "Browsers and Windows often block .exe installers. The .zip only contains the panel folder: copy it in and it's ready, with no other changes to your computer." },
+          { q: "What does the .bat file in the .zip do?", a: "It copies the plugin folder into `%APPDATA%\\Adobe\\CEP\\extensions` and replaces that plugin's older copy. It needs no admin rights and changes nothing else. You can open it in Notepad to read it, or copy the folder by hand." },
         ],
       },
       {

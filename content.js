@@ -47,10 +47,9 @@ window.CONTENT = {
     ],
     security: {
       title: "Bị cảnh báo bảo mật khi cài",
-      pics: ["Chrome chặn tải: bấm theo thứ tự 1, 2, 3", "Windows chặn giải nén: tick Unblock", "Mac chặn file cài: bấm Open Anyway", "Windows chặn file .exe: bấm Thông tin thêm, rồi Vẫn chạy"],
+      pics: ["Windows chặn giải nén: tick Unblock", "Mac chặn file cài: bấm Open Anyway", "Windows chặn file .exe: bấm Thông tin thêm, rồi Vẫn chạy", "Windows hỏi khi mở file .bat: bấm Run"],
       lead: "File QuickForm chưa có chứng chỉ trả phí nên máy có thể cảnh báo. Chỉ làm các bước dưới đây với file bạn tải từ trang này.",
       win: [
-        "**Chrome báo \"Đã chặn hoạt động tải xuống đáng ngờ\":** bấm biểu tượng tải xuống ở góc trên bên phải, bấm mũi tên **›** cạnh tên file, rồi chọn tải tệp đáng ngờ xuống (**Download suspicious file**) hoặc **Giữ lại** (**Keep**). Không thấy nút thì nhấn **Ctrl+J**, bấm **⋮** cạnh file.",
         "**Edge chặn file:** nhấn **Ctrl+J**, bấm **⋯** cạnh file → **Keep** (Giữ lại) → **Show more** → **Keep anyway**.",
         "**Trình duyệt báo file nguy hiểm hoặc có virus:** dừng lại, đừng mở file. Chụp màn hình gửi qua trang Liên hệ.",
         "**Giải nén bị Windows chặn:** chuột phải vào file .zip → **Properties** → tick **Unblock** → **OK**, rồi giải nén lại.",
@@ -165,7 +164,7 @@ window.CONTENT = {
         items: [
           { q: "Công cụ có gửi file thiết kế của tôi đi đâu không?", a: "Không. Công cụ chạy trực tiếp trong phần mềm Adobe trên máy bạn và làm việc với file đang mở." },
           { q: "Vì sao Windows hoặc phần mềm diệt virus cảnh báo?", a: "Bộ cài QuickForm chưa có chữ ký số trả phí nên có thể bị cảnh báo. Chỉ tải từ trang này; nếu không chắc, hãy liên hệ trước khi chạy." },
-          { q: "Vì sao phải chép thư mục mà không có file cài?", a: "File cài .exe hay bị trình duyệt và Windows chặn. Gói .zip chỉ chứa thư mục của panel, chép vào là dùng được và không thay đổi gì khác trên máy." },
+          { q: "File .bat trong gói .zip làm gì?", a: "Nó chép thư mục plugin vào `%APPDATA%\\Adobe\\CEP\\extensions` và thay bản cũ của chính plugin đó. Không cần quyền admin, không đổi gì khác trên máy. Bạn có thể mở file bằng Notepad để xem, hoặc tự chép tay theo hướng dẫn." },
         ],
       },
       {

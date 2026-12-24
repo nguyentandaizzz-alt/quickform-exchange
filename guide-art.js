@@ -1,7 +1,7 @@
 // ============================================================
 //  HÌNH MINH HOẠ TỪNG BƯỚC CÀI (vẽ bằng SVG, tự đổi tên plugin và ngôn ngữ)
 //  Dùng: GuideArt("extract", { app: "Auto Calendar VN", host: "Illustrator", zip: "abc.zip", lang: "vi" })
-//  Các hình: extract, runBat, folder, copy, open, chrome, unblock, runExe, smartscreen, macUnzip, macRun, macDone, macAllow
+//  Các hình: extract, runBat, folder, copy, open, unblock, batWarn, runExe, smartscreen, macUnzip, macRun, macDone, macAllow
 // ============================================================
 (function () {
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -40,11 +40,8 @@
     open: (o) => R(20, 22, 440, 228, "#2b3135", 9, 'filter="url(#ga-sh)"') + R(20, 22, 440, 32, "#1b2023", 9) + T(34, 43, "File", { c: "#cfd8d4" }) + T(76, 43, "Edit", { c: "#cfd8d4" }) + T(120, 43, "Object", { c: "#cfd8d4" }).replace("Object", o.host === "Illustrator" ? "Object" : "Layer") + ring(174, 27, 66, 23) + T(207, 43, "Window", { c: "#fff", w: 600, a: "middle" }) + T(254, 43, "Help", { c: "#cfd8d4" }) +
       R(174, 54, 124, 128, "#3a4247", 5) + T(188, 78, "Arrange", { c: "#cfd8d4" }) + T(188, 104, "Workspace", { c: "#cfd8d4" }) + ring(178, 114, 116, 26) + T(188, 131, "Extensions  ›", { c: "#fff", w: 600 }) + T(188, 164, "Layers", { c: "#cfd8d4" }) +
       R(300, 112, 152, 34, "#3a4247", 5) + ring(303, 115, 146, 28) + T(311, 133, short(o.app, 22), { c: "#fff", w: 600, z: 11.500 }) + cursor(432, 136) + T(36, 234, "Adobe " + o.host, { z: 12, c: "#8fa39b" }),
-    chrome: (o, v) => R(20, 22, 440, 226, "#f7f9f8", 9, 'filter="url(#ga-sh)"') + R(20, 22, 440, 40, "#dfe6e3", 9) + R(36, 31, 330, 22, "#fff", 11) + T(50, 46, "quickform-exchange", { z: 11.500, c: "#5a6a63" }) +
-      ring(378, 27, 34, 30) + `<path d="M395 34v11m-5-5l5 5 5-5M388 50h14" fill="none" stroke="#0f7a52" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>` +
-      R(196, 70, 252, 62, "#fff", 9, 'filter="url(#ga-sh)"') + `<path d="M221 90l10 18h-20z" fill="#4b5a54"/>` + T(242, 96, short(o.zip, 22), { w: 600, z: 12.500 }) + T(242, 115, v ? "Đã chặn hoạt động tải xuống đáng ngờ" : "Suspicious download blocked", { z: v ? 9.500 : 11.500, c: "#5a6a63" }) + ring(417, 87, 26, 28) + T(430, 107, "›", { z: 20, a: "middle", w: 700 }) +
-      R(196, 146, 252, 90, "#fff", 9, 'filter="url(#ga-sh)"') + T(212, 169, short(o.zip, 28), { z: 12, w: 600 }) + ring(206, 182, 232, 32) + T(322, 203, v ? "Tải tệp đáng ngờ xuống / Giữ lại" : "Download suspicious file / Keep", { a: "middle", w: 600, z: 12.500, c: "#0f6b47" }) + cursor(412, 202) +
-      [["1", 395, 74], ["2", 459, 101], ["3", 196, 198]].map(([n, x, y]) => `<circle cx="${x}" cy="${y}" r="11" fill="#10b981"/>${T(x, y + 4.500, n, { a: "middle", w: 700, c: "#06281b" })}`).join(""),
+    batWarn: (o, v) => win(50, 22, 380, 226, "Open File - Security Warning") + `<path d="M88 74l20 36H68z" fill="#f5c04a"/>` + T(88, 104, "!", { z: 18, w: 700, a: "middle" }) + T(124, 84, "The publisher could not be verified.", { w: 600 }) + T(124, 104, "Are you sure you want to run this software?", { z: 12 }) +
+      T(70, 142, "Name:", { z: 12, c: "#5a6a63" }) + T(124, 142, "CAI DAT - bam dup vao day.bat", { z: 12, w: 600 }) + ring(222, 176, 96, 36) + btn(227, 181, 86, "Run", 1) + btn(330, 181, 80, "Cancel") + cursor(284, 198) + T(70, 234, v ? "Chỉ bấm Run với file tải từ trang này" : "Only click Run for files from this site", { z: 12, c: "#0f6b47", w: 600 }),
     unblock: (o, v) => win(74, 18, 332, 234, short(o.zip, 24) + " Properties") + T(92, 74, "General", { w: 600 }) + `<path d="M92 82h52" stroke="#0f7a52" stroke-width="2.500"/>` + zip(94, 98, .9) + T(152, 120, short(o.zip, 30)) +
       T(92, 164, "Security:", { z: 12 }) + T(152, 164, v ? "File này tải từ máy khác…" : "This file came from another computer…", { z: 12, c: "#5a6a63" }) + ring(146, 174, 100, 28) + R(156, 181, 14, 14, "#0f7a52", 3) + `<path d="M159 188l3 3 5-6" fill="none" stroke="#fff" stroke-width="2"/>` + T(178, 193, "Unblock", { w: 600 }) + btn(302, 214, 84, "OK", 1) + cursor(360, 228),
     runBat: (o, v) => win(20, 24, 250, 222, v ? "Đã giải nén" : "Extracted") + ring(32, 62, 226, 100) + file(120, 68, "BAT", 1.15) + T(145, 144, "CAI DAT - bam dup vao day", { z: 12, a: "middle", w: 600 }) + folder(52, 176, .8) + T(98, 197, short(o.app, 22), { z: 12 }) + T(52, 232, v ? "Bấm đúp file có chữ CAI DAT" : "Double-click the CAI DAT file", { z: 12, c: "#0f6b47", w: 600 }) + cursor(166, 108) +

@@ -186,7 +186,7 @@
   const MAC_ARTS = ["macUnzip", "macRun", "macDone"];
   const art = (name, o) => (window.GuideArt ? GuideArt(name, Object.assign({ app: t("install.anyApp"), host: "Photoshop / Illustrator", zip: "plugin.zip", lang }, o)) : "");
   const picSteps = (items, arts, o) => `<ol class="steps pics">${items.map((s, i) => `<li>${art(arts[i], o)}<span>${fmt(s)}</span></li>`).join("")}</ol>`;
-  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop(), exe: p.type === "App Windows" });
+  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop(), exe: p.type === "App Windows", bat: p.type === "Panel CEP" });
   const artsFor = (p) => {
     const arts = { "Panel CEP": ZIP_ARTS, "App Windows": APP_ARTS }[p.type];
     return arts && /\.zip$/.test(p.download || "") && L(p, "install").length === arts.length ? arts : null;
@@ -207,10 +207,10 @@
     if (!X) return "";
     const list = (a) => `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
     const fig = (name, i) => `<figure>${art(name, o)}<figcaption>${esc(X.pics[i])}</figcaption></figure>`;
-    const exe = !o || o.exe;
+    const exe = !o || o.exe, bat = !o || o.bat;
     return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${esc(X.lead)}</p>
-      <h4>Windows</h4><div class="sec-pics">${fig("chrome", 0)}${fig("unblock", 1)}${exe ? fig("smartscreen", 3) : ""}</div>${list(X.win)}
-      ${mac ? `<h4>Mac</h4><div class="sec-pics">${fig("macAllow", 2)}</div>${list(X.mac)}` : ""}</section>`;
+      <h4>Windows</h4><div class="sec-pics">${fig("unblock", 0)}${bat ? fig("batWarn", 3) : ""}${exe ? fig("smartscreen", 2) : ""}</div>${list(X.win)}
+      ${mac ? `<h4>Mac</h4><div class="sec-pics">${fig("macAllow", 1)}</div>${list(X.mac)}` : ""}</section>`;
   }
 
   // ---------- Detail ----------
