@@ -176,6 +176,7 @@ window.CONTENT = {
     // Kênh liên hệ lấy từ SITE.contacts trong products.js
     channelNote: {
       Facebook: "Nhắn tin trực tiếp, cập nhật công cụ mới.",
+      Zalo: "Báo lỗi, gửi ảnh chụp màn hình nhanh nhất.",
       TikTok: "Video demo và mẹo dùng công cụ.",
       GitHub: "Tải bản phát hành, báo lỗi kỹ thuật.",
     },

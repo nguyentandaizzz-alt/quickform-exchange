@@ -405,8 +405,8 @@
     const K = C().contact || {};
     view.innerHTML = `<div class="wrap page wide">
       ${pageHead(t("page.support"), K.title, K.lead)}
-      <div class="channel-grid">${(S0.contacts || []).map((c) => `
-        <a class="channel" href="${esc(c.url)}" ${c.url && c.url !== "#" ? 'target="_blank" rel="noopener"' : ""}>
+      <div class="channel-grid">${(S0.contacts || []).filter((c) => c.url && c.url !== "#").map((c) => `
+        <a class="channel" href="${esc(c.url)}" target="_blank" rel="noopener">
           <b>${esc(c.label)}</b><span>${esc((K.channelNote || {})[c.label] || "")}</span><span class="link">${t("contact.open", { name: esc(c.label) })}</span>
         </a>`).join("")}</div>
       <div class="two-cards">

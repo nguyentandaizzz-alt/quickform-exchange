@@ -337,8 +337,10 @@ window.SITE = {
     intro: "A hub for plugins, apps and AI skills made for designers and content creators. Streamline your workflow, work faster, free for the community.",
   },
   contacts: [
-    { label: "Facebook", url: "#" },
-    { label: "TikTok", url: "#" },
+    // url "#" = chưa có link, trang Liên hệ tự ẩn kênh đó
+    { label: "Facebook", url: "https://www.facebook.com/nguyen.ai.709516" },
+    { label: "Zalo", url: "https://zalo.me/0387070640" },
+    { label: "TikTok", url: "https://www.tiktok.com/@funfuntest" },
     { label: "GitHub", url: "#" },
   ],
 };

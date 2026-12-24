@@ -176,6 +176,7 @@ window.CONTENT_EN = {
     lead: "Bug reports, feedback or ideas for new tools: pick whichever channel suits you. Messages with complete details get answered faster.",
     channelNote: {
       Facebook: "Direct messages and new tool announcements.",
+      Zalo: "The quickest way to report a bug or send a screenshot.",
       TikTok: "Demo videos and usage tips.",
       GitHub: "Release downloads and technical bug reports.",
     },
