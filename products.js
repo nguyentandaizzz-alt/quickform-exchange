@@ -133,7 +133,9 @@ window.PRODUCTS = [
     ],
     requirements: "Illustrator CC 2017 trở lên · Windows, macOS · cần Internet",
     install: [
-      "Tắt Illustrator, tải và chạy AutoFillName-v3-Setup.exe. Không cần quyền admin. Nếu bị cảnh báo bảo mật, xem mục ngay bên dưới.",
+      "Tắt Illustrator. Tải file .zip, chuột phải vào file → Extract All (Giải nén tất cả).",
+      "Bấm phím Windows + R, dán %APPDATA%\\Adobe rồi bấm Enter. Mở thư mục CEP, rồi mở extensions. Chưa có thư mục nào thì tự tạo đúng tên đó.",
+      "Chép nguyên thư mục Auto Fill Name v3 vào trong extensions. Có thư mục cũ cùng tên thì xoá trước. Đừng sửa file nào bên trong.",
       "Mở Illustrator → Window → Extensions → Auto Fill Name v3.",
     ],
     installMac: [
@@ -158,7 +160,9 @@ window.PRODUCTS = [
       ],
       requirements: "Illustrator CC 2017 or later · Windows, macOS · Internet required",
       install: [
-        "Close Illustrator, then download and run AutoFillName-v3-Setup.exe. No admin rights needed. If you get a security warning, see the section below.",
+        "Close Illustrator. Download the .zip, then right-click it → Extract All.",
+        "Press Windows + R, paste %APPDATA%\\Adobe and press Enter. Open the CEP folder, then extensions. Create any missing folder with exactly that name.",
+        "Copy the whole Auto Fill Name v3 folder into extensions. Delete an older folder with the same name first. Don't change any file inside it.",
         "Open Illustrator → Window → Extensions → Auto Fill Name v3.",
       ],
       installMac: [
@@ -168,7 +172,7 @@ window.PRODUCTS = [
       ],
       changelog: ["Fixed an Illustrator crash during preview and added a preview on/off button."],
     },
-    download: "downloads/AutoFillName-v3-Setup.exe",
+    download: "downloads/AutoFillName-v3-Windows.zip",
     downloadMac: "downloads/AutoFillName-v3-Mac.zip",
     video: "",
     demo: "img/auto-fill-name-demo.mp4",
@@ -195,7 +199,9 @@ window.PRODUCTS = [
     ],
     requirements: "Illustrator CC 2019 trở lên · Windows · cần Internet",
     install: [
-      "Tắt Illustrator, tải và chạy AutoCalendarVN-Setup.exe. Nếu bị cảnh báo bảo mật, xem mục ngay bên dưới.",
+      "Tắt Illustrator. Tải file .zip, chuột phải vào file → Extract All (Giải nén tất cả).",
+      "Bấm phím Windows + R, dán %APPDATA%\\Adobe rồi bấm Enter. Mở thư mục CEP, rồi mở extensions. Chưa có thư mục nào thì tự tạo đúng tên đó.",
+      "Chép nguyên thư mục Auto Calendar VN vào trong extensions. Có thư mục cũ cùng tên thì xoá trước. Đừng sửa file nào bên trong.",
       "Mở Illustrator → Window → Extensions → Auto Calendar VN.",
     ],
     changelog: [
@@ -216,7 +222,9 @@ window.PRODUCTS = [
       ],
       requirements: "Illustrator CC 2019 or later · Windows · Internet required",
       install: [
-        "Close Illustrator, then download and run AutoCalendarVN-Setup.exe. If you get a security warning, see the section below.",
+        "Close Illustrator. Download the .zip, then right-click it → Extract All.",
+        "Press Windows + R, paste %APPDATA%\\Adobe and press Enter. Open the CEP folder, then extensions. Create any missing folder with exactly that name.",
+        "Copy the whole Auto Calendar VN folder into extensions. Delete an older folder with the same name first. Don't change any file inside it.",
         "Open Illustrator → Window → Extensions → Auto Calendar VN.",
       ],
       changelog: [
@@ -224,7 +232,7 @@ window.PRODUCTS = [
         "New QuickForm interface, 3 calendar types, holidays, Can Chi, solar terms and color themes.",
       ],
     },
-    download: "downloads/AutoCalendarVN-Setup.exe",
+    download: "downloads/AutoCalendarVN-Windows.zip",
     video: "",
     demo: "img/auto-calendar-vn-demo.mp4",
     images: ["img/auto-calendar-vn-1.jpg", "img/auto-calendar-vn-2.jpg", "img/auto-calendar-vn-3.jpg"],

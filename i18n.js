@@ -23,7 +23,7 @@ window.I18N = {
     "browse.allTools": "Tất cả công cụ", "browse.results": "kết quả", "browse.filter": "Bộ lọc", "browse.sort": "Sắp xếp",
     "browse.sortFeatured": "Nổi bật", "browse.sortName": "Tên A–Z", "browse.empty": "Không tìm thấy công cụ phù hợp.",
 
-    "d.download": "Tải miễn phí", "d.downloadWin": "Tải cho Windows", "d.winOnly": "Chỉ có Windows", "d.os": "Hệ điều hành", "d.stepsWin": "Cài trên Windows", "d.stepsMac": "Cài trên Mac", "d.zoom": "Xem ảnh lớn", "d.demo": "Video minh hoạ cách dùng", "d.downloadMac": "Tải cho Mac", "d.version": "Phiên bản", "d.donateHint": "Thấy hữu ích? Ủng hộ nhà phát triển",
+    "d.download": "Tải miễn phí", "d.downloadWin": "Tải cho Windows", "d.winOnly": "Chỉ có Windows", "d.os": "Hệ điều hành", "d.stepsWin": "Cài trên Windows", "d.stepsMac": "Cài trên Mac", "d.zoom": "Xem ảnh lớn", "d.secHint": "Trình duyệt chặn file? Xem cách tải", "d.demo": "Video minh hoạ cách dùng", "d.downloadMac": "Tải cho Mac", "d.version": "Phiên bản", "d.donateHint": "Thấy hữu ích? Ủng hộ nhà phát triển",
     "d.inProgress": "Đang hoàn thiện", "d.shotPh": "Ảnh chụp màn hình sẽ hiển thị tại đây", "d.shotAlt": "Ảnh",
     "d.tabOverview": "Tổng quan", "d.tabInstall": "Cài đặt", "d.tabVersions": "Phiên bản",
     "d.about": "Giới thiệu", "d.shortcut": "Phím tắt", "d.features": "Tính năng", "d.steps": "Các bước cài đặt",
@@ -70,7 +70,7 @@ window.I18N = {
     "browse.allTools": "All tools", "browse.results": "results", "browse.filter": "Filters", "browse.sort": "Sort",
     "browse.sortFeatured": "Featured", "browse.sortName": "Name A–Z", "browse.empty": "No matching tools found.",
 
-    "d.download": "Download free", "d.downloadWin": "Download for Windows", "d.winOnly": "Windows only", "d.os": "Operating system", "d.stepsWin": "Install on Windows", "d.stepsMac": "Install on Mac", "d.zoom": "View full size", "d.demo": "How it works video:", "d.downloadMac": "Download for Mac", "d.version": "Version", "d.donateHint": "Find it useful? Support the developer",
+    "d.download": "Download free", "d.downloadWin": "Download for Windows", "d.winOnly": "Windows only", "d.os": "Operating system", "d.stepsWin": "Install on Windows", "d.stepsMac": "Install on Mac", "d.zoom": "View full size", "d.secHint": "Download blocked? See how to fix it", "d.demo": "How it works video:", "d.downloadMac": "Download for Mac", "d.version": "Version", "d.donateHint": "Find it useful? Support the developer",
     "d.inProgress": "In progress", "d.shotPh": "Screenshots will appear here", "d.shotAlt": "Screenshot of",
     "d.tabOverview": "Overview", "d.tabInstall": "Install", "d.tabVersions": "Versions",
     "d.about": "About", "d.shortcut": "Shortcuts", "d.features": "Features", "d.steps": "Installation steps",

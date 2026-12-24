@@ -201,6 +201,8 @@ select {
 .d-meta .sep { width: 1px; height: 14px; background: var(--border); }
 .d-tagline { color: var(--text-secondary); font-size: 15px; margin-top: 10px; max-width: 70ch; }
 .d-cta { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.sec-hint { background: none; border: 0; padding: 0; color: var(--text-secondary); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.sec-hint:hover { color: var(--brand); }
 .d-cta small { color: var(--text-muted); font-size: 12px; }
 
 .tabs { display: flex; gap: 28px; border-bottom: 1px solid #2a2a2a; margin-bottom: 28px; }

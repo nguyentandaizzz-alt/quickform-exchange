@@ -47,12 +47,13 @@ window.CONTENT = {
     ],
     security: {
       title: "Bị cảnh báo bảo mật khi cài",
-      lead: "Bộ cài QuickForm chưa có chữ ký số trả phí nên máy có thể cảnh báo. Chỉ làm các bước dưới đây với file bạn tải từ trang này.",
+      lead: "File QuickForm chưa có chứng chỉ trả phí nên máy có thể cảnh báo. Chỉ làm các bước dưới đây với file bạn tải từ trang này.",
       win: [
-        "**Trình duyệt giữ file lại:** mở danh sách tải xuống, chọn **Keep** (Giữ lại).",
-        "**Bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy).",
-        "**Không thấy nút Run anyway:** chuột phải vào file → **Properties** → tick **Unblock** → **OK**, rồi mở lại.",
-        "**Smart App Control trên Windows 11 chặn hẳn:** tính năng này không cho bỏ qua từng file. Đừng tắt nó chỉ để cài plugin, hãy dùng máy khác hoặc nhắn QuickForm.",
+        "**Chrome báo \"Đã chặn hoạt động tải xuống đáng ngờ\":** bấm biểu tượng tải xuống ở góc trên bên phải, bấm mũi tên **›** cạnh tên file, rồi chọn tải tệp đáng ngờ xuống (**Download suspicious file**) hoặc **Giữ lại** (**Keep**). Không thấy nút thì nhấn **Ctrl+J**, bấm **⋮** cạnh file.",
+        "**Edge chặn file:** nhấn **Ctrl+J**, bấm **⋯** cạnh file → **Keep** (Giữ lại) → **Show more** → **Keep anyway**.",
+        "**Trình duyệt báo file nguy hiểm hoặc có virus:** dừng lại, đừng mở file. Chụp màn hình gửi qua trang Liên hệ.",
+        "**Giải nén bị Windows chặn:** chuột phải vào file .zip → **Properties** → tick **Unblock** → **OK**, rồi giải nén lại.",
+        "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Gói .zip mới không có bước này.",
         "**Phần mềm diệt virus xoá hoặc cách ly file:** đừng tắt phần mềm diệt virus. Chụp lại cảnh báo và gửi qua trang Liên hệ để kiểm tra.",
       ],
       mac: [
@@ -82,11 +83,12 @@ window.CONTENT = {
         apps: ["ps", "ai"],
         summary: "Panel mở trong **Window → Extensions** của Photoshop / Illustrator.",
         steps: [
-          "Chạy file **Setup** trong bộ cài (hoặc chép thư mục panel vào `C:\\Program Files (x86)\\Common Files\\Adobe\\CEP\\extensions`).",
-          "Chạy file `Unlock Plugin Adobe.reg` đi kèm → bấm **Yes** để cho phép panel chưa ký số chạy được.",
+          "Tắt phần mềm Adobe. Chuột phải vào file .zip vừa tải → **Extract All** (Giải nén tất cả).",
+          "Bấm **Windows + R**, dán `%APPDATA%\\Adobe` rồi bấm Enter. Mở thư mục `CEP`, rồi `extensions`. Chưa có thư mục nào thì tự tạo đúng tên đó.",
+          "Chép nguyên thư mục của panel vào `extensions`. Có thư mục cũ cùng tên thì xoá trước.",
           "Mở Photoshop / Illustrator → **Window → Extensions** (bản mới: **Window → Extensions (Legacy)**) → chọn tên panel.",
         ],
-        note: "File .reg chỉ bật chế độ cho phép chạy panel chưa ký số (PlayerDebugMode) trong `HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.*`. Chỉ cần chạy một lần trên mỗi máy.",
+        note: "Đừng sửa, thêm hay đổi tên file nào bên trong thư mục panel. Chữ ký sẽ hỏng và phần mềm có thể không mở panel. Bản Mac có cách cài riêng ở trang của từng công cụ.",
         uninstall: "Xoá thư mục của panel trong thư mục `CEP\\extensions` ở trên, rồi khởi động lại phần mềm.",
       },
       {
@@ -104,7 +106,7 @@ window.CONTENT = {
       },
     ],
     troubleshoot: [
-      { q: "Không thấy panel trong Window → Extensions", a: "Chưa chạy file `Unlock Plugin Adobe.reg`, hoặc chạy khi phần mềm đang mở. Chạy lại file .reg, tắt hẳn phần mềm rồi mở lại." },
+      { q: "Không thấy panel trong Window → Extensions", a: "Kiểm tra thư mục của panel nằm ngay trong `%APPDATA%\\Adobe\\CEP\\extensions`, không bị lồng thêm một lớp thư mục. Tắt hẳn phần mềm rồi mở lại." },
       { q: "Panel mở ra nhưng trắng trơn", a: "Đóng panel, khởi động lại phần mềm. Nếu vẫn trắng, kiểm tra phiên bản phần mềm có đúng mục Yêu cầu không, rồi gửi ảnh chụp qua trang Liên hệ." },
       { q: "Không thấy plugin trong menu Plugins (Photoshop)", a: "Kiểm tra bộ cài đã chạy bằng quyền admin và Photoshop đúng phiên bản yêu cầu. Khởi động lại Photoshop sau khi cài." },
       { q: "Phím tắt không ăn", a: "Phím tắt có thể đang bị phần mềm khác chiếm. Xem lại hướng dẫn gán phím tắt đi kèm, hoặc đổi sang tổ hợp khác." },
@@ -140,7 +142,7 @@ window.CONTENT = {
         items: [
           { q: "Công cụ có gửi file thiết kế của tôi đi đâu không?", a: "Không. Công cụ chạy trực tiếp trong phần mềm Adobe trên máy bạn và làm việc với file đang mở." },
           { q: "Vì sao Windows hoặc phần mềm diệt virus cảnh báo?", a: "Bộ cài QuickForm chưa có chữ ký số trả phí nên có thể bị cảnh báo. Chỉ tải từ trang này; nếu không chắc, hãy liên hệ trước khi chạy." },
-          { q: "File .reg đi kèm làm gì?", a: "Nó bật chế độ cho phép Photoshop / Illustrator chạy panel CEP chưa ký số (PlayerDebugMode). Không thay đổi gì khác trên máy." },
+          { q: "Vì sao phải chép thư mục mà không có file cài?", a: "File cài .exe hay bị trình duyệt và Windows chặn. Gói .zip chỉ chứa thư mục của panel, chép vào là dùng được và không thay đổi gì khác trên máy." },
         ],
       },
       {

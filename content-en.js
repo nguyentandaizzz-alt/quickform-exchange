@@ -48,12 +48,13 @@ window.CONTENT_EN = {
     ],
     security: {
       title: "Security warnings when installing",
-      lead: "QuickForm installers don't have a paid code-signing certificate, so your computer may warn you. Only follow these steps for files you downloaded from this site.",
+      lead: "QuickForm files don't have a paid certificate, so your computer may warn you. Only follow these steps for files you downloaded from this site.",
       win: [
-        "**Your browser holds the file:** open the downloads list and choose **Keep**.",
-        "**Blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**.",
-        "**No Run anyway button:** right-click the file → **Properties** → tick **Unblock** → **OK**, then open it again.",
-        "**Smart App Control on Windows 11 blocks it completely:** it can't be bypassed for a single file. Don't turn it off just to install a plugin. Use another computer or contact QuickForm.",
+        "**Chrome says \"Suspicious download blocked\":** click the download icon at the top right, click the **›** arrow next to the file name, then choose **Download suspicious file** or **Keep**. If there is no such button, press **Ctrl+J** and click **⋮** next to the file.",
+        "**Edge blocks the file:** press **Ctrl+J**, click **⋯** next to the file → **Keep** → **Show more** → **Keep anyway**.",
+        "**Your browser says the file is dangerous or has a virus:** stop and don't open it. Send a screenshot through the Contact page.",
+        "**Windows blocks extracting:** right-click the .zip → **Properties** → tick **Unblock** → **OK**, then extract again.",
+        "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. The new .zip packages don't have this step.",
         "**Your antivirus deletes or quarantines the file:** don't turn your antivirus off. Send a screenshot of the warning through the Contact page so it can be checked.",
       ],
       mac: [
@@ -83,11 +84,12 @@ window.CONTENT_EN = {
         apps: ["ps", "ai"],
         summary: "Panels opened from **Window → Extensions** in Photoshop / Illustrator.",
         steps: [
-          "Run the **Setup** file in the package (or copy the panel folder to `C:\\Program Files (x86)\\Common Files\\Adobe\\CEP\\extensions`).",
-          "Run the included `Unlock Plugin Adobe.reg` → click **Yes** to allow unsigned panels to run.",
+          "Close your Adobe app. Right-click the downloaded .zip → **Extract All**.",
+          "Press **Windows + R**, paste `%APPDATA%\\Adobe` and press Enter. Open the `CEP` folder, then `extensions`. Create any missing folder with exactly that name.",
+          "Copy the whole panel folder into `extensions`. Delete an older folder with the same name first.",
           "Open Photoshop / Illustrator → **Window → Extensions** (newer versions: **Window → Extensions (Legacy)**) → choose the panel.",
         ],
-        note: "The .reg file only enables running unsigned CEP panels (PlayerDebugMode) under `HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.*`. You only need to run it once per computer.",
+        note: "Don't edit, add or rename any file inside the panel folder. That breaks its signature and the app may not open the panel. Mac versions have their own steps on each tool's page.",
         uninstall: "Delete the panel's folder from the `CEP\\extensions` folder above, then restart the app.",
       },
       {
@@ -105,7 +107,7 @@ window.CONTENT_EN = {
       },
     ],
     troubleshoot: [
-      { q: "The panel doesn't show up in Window → Extensions", a: "The `Unlock Plugin Adobe.reg` file wasn't run, or it was run while the app was open. Run the .reg file again, fully close the app, then reopen it." },
+      { q: "The panel doesn't show up in Window → Extensions", a: "Check that the panel folder sits directly inside `%APPDATA%\\Adobe\\CEP\\extensions`, not inside an extra folder. Fully close the app, then reopen it." },
       { q: "The panel opens but is completely blank", a: "Close the panel and restart the app. If it's still blank, check your app version against Requirements, then send a screenshot via the Contact page." },
       { q: "The plugin isn't in the Plugins menu (Photoshop)", a: "Make sure the installer ran as administrator and that Photoshop matches the required version. Restart Photoshop after installing." },
       { q: "The keyboard shortcut doesn't work", a: "Another program may already use that shortcut. Review the included shortcut guide, or switch to a different combination." },
@@ -141,7 +143,7 @@ window.CONTENT_EN = {
         items: [
           { q: "Do the tools send my design files anywhere?", a: "No. The tools run inside your Adobe app on your computer and only work with the file you have open." },
           { q: "Why does Windows or my antivirus show a warning?", a: "QuickForm installers don't have a paid code-signing certificate, so they can be flagged. Only download from this site, and get in touch first if you're unsure." },
-          { q: "What does the included .reg file do?", a: "It lets Photoshop / Illustrator run unsigned CEP panels (PlayerDebugMode). It doesn't change anything else on your computer." },
+          { q: "Why do I copy a folder instead of running an installer?", a: "Browsers and Windows often block .exe installers. The .zip only contains the panel folder: copy it in and it's ready, with no other changes to your computer." },
         ],
       },
       {

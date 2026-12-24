@@ -198,7 +198,7 @@
     const log = changelogOf(p);
     const yt = (p.video || "").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const dl = p.download
-      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
+      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><button type="button" class="sec-hint">${t("d.secHint")}</button><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const demo = p.demo
@@ -257,6 +257,8 @@
         </div>
       </div>
       ${related.length ? `<section class="wrap related"><h2>${t("d.related")}</h2><div class="grid">${related.map(card).join("")}</div></section>` : ""}`;
+    const sec = $(".sec-hint");
+    if (sec) sec.onclick = () => { renderDetail(id, "install"); $("#security")?.scrollIntoView({ block: "center" }); };
     const vid = $(".demo");
     if (vid && !vid.controls) { vid.muted = true; vid.play().catch(() => { vid.controls = true; }); vid.onclick = () => (vid.paused ? vid.play() : vid.pause()); }
     view.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { renderDetail(id, b.dataset.tab); }));
