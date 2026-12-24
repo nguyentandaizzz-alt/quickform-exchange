@@ -258,7 +258,7 @@
       </div>
       ${related.length ? `<section class="wrap related"><h2>${t("d.related")}</h2><div class="grid">${related.map(card).join("")}</div></section>` : ""}`;
     const vid = $(".demo");
-    if (vid && !vid.controls) { vid.muted = true; vid.onclick = () => (vid.paused ? vid.play() : vid.pause()); }
+    if (vid && !vid.controls) { vid.muted = true; vid.play().catch(() => { vid.controls = true; }); vid.onclick = () => (vid.paused ? vid.play() : vid.pause()); }
     view.querySelectorAll(".tabs button").forEach((b) => (b.onclick = () => { renderDetail(id, b.dataset.tab); }));
   }
 
