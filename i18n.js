@@ -5,8 +5,8 @@
 // ============================================================
 window.I18N = {
   vi: {
-    "meta.title": "QuickForm Exchange — Plugin đồ hoạ miễn phí",
-    "meta.desc": "Bộ plugin và công cụ đồ hoạ giúp bạn làm việc nhanh hơn trong Photoshop, Illustrator và After Effects. Miễn phí cho cộng đồng thiết kế.",
+    "meta.title": "QuickForm Exchange — Plugin, ứng dụng và skill AI miễn phí",
+    "meta.desc": "Nền tảng chia sẻ plugin, ứng dụng và skill AI dành cho người làm thiết kế và sáng tạo nội dung. Tối ưu quy trình, tăng tốc công việc, miễn phí cho cộng đồng.",
     "nav.explore": "Khám phá", "nav.install": "Cài đặt", "nav.about": "Giới thiệu", "nav.contact": "Liên hệ", "nav.donate": "Ủng hộ",
     "nav.installGuide": "Hướng dẫn cài", "nav.faq": "Câu hỏi thường gặp", "nav.changelog": "Nhật ký cập nhật",
     "nav.donateLong": "Ủng hộ nhà phát triển", "nav.terms": "Điều khoản & quyền riêng tư", "nav.menu": "Mở menu",
@@ -52,8 +52,8 @@ window.I18N = {
   },
 
   en: {
-    "meta.title": "QuickForm Exchange — Free design plugins",
-    "meta.desc": "Design plugins and tools that help you work faster in Photoshop, Illustrator and After Effects. Free for the design community.",
+    "meta.title": "QuickForm Exchange — Free plugins, apps and AI skills",
+    "meta.desc": "A hub for plugins, apps and AI skills made for designers and content creators. Streamline your workflow, work faster, free for the community.",
     "nav.explore": "Explore", "nav.install": "Install", "nav.about": "About", "nav.contact": "Contact", "nav.donate": "Donate",
     "nav.installGuide": "Install guide", "nav.faq": "FAQ", "nav.changelog": "Changelog",
     "nav.donateLong": "Support the developer", "nav.terms": "Terms & privacy", "nav.menu": "Open menu",

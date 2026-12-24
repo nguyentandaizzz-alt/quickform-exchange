@@ -268,9 +268,9 @@ window.SITE = {
   brand: "QuickForm",
   author: "QuickForm",
   slogan: "Less friction. More creation.",
-  intro: "Bộ plugin và công cụ đồ hoạ giúp bạn làm việc nhanh hơn trong Photoshop, Illustrator và After Effects. Miễn phí cho cộng đồng thiết kế.",
+  intro: "Nền tảng chia sẻ plugin, ứng dụng và skill AI dành cho người làm thiết kế và sáng tạo nội dung. Tối ưu quy trình, tăng tốc công việc, miễn phí cho cộng đồng.",
   en: {
-    intro: "Design plugins and tools that help you work faster in Photoshop, Illustrator and After Effects. Free for the design community.",
+    intro: "A hub for plugins, apps and AI skills made for designers and content creators. Streamline your workflow, work faster, free for the community.",
   },
   contacts: [
     { label: "Facebook", url: "#" },

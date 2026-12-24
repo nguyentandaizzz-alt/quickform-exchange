@@ -9,7 +9,7 @@ window.CONTENT = {
     eyebrow: "Giới thiệu",
     title: "Công cụ nhỏ, bớt việc lặp lại cho dân thiết kế",
     lead:
-      "QuickForm là bộ plugin, panel và script dành cho Photoshop, Illustrator và After Effects. Mỗi công cụ sinh ra từ một việc lặp đi lặp lại có thật trong công việc hằng ngày, và được chia sẻ miễn phí cho cộng đồng.",
+      "QuickForm chia sẻ plugin, ứng dụng và skill AI dành cho người làm thiết kế và sáng tạo nội dung. Mỗi công cụ sinh ra từ một việc lặp đi lặp lại có thật trong công việc hằng ngày, và được chia sẻ miễn phí cho cộng đồng.",
     story: [
       "Làm thiết kế lâu, ai cũng có những thao tác lặp lại hàng trăm lần mỗi tuần: copy hiệu ứng từ layer này sang layer khác, đặt tên lại từng artboard, gõ tên khách vào từng tấm thẻ, dựng lịch âm cho mùa Tết… Từng việc thì nhỏ, nhưng cộng lại là nhiều giờ làm tay.",
       "QuickForm bắt đầu từ chính những việc đó. Khi một thao tác bị lặp lại đủ nhiều, nó được viết thành công cụ: bấm một lần thay cho mười lần. Công cụ nào dùng ổn trong công việc thật thì được đóng gói, viết hướng dẫn tiếng Việt và đưa lên đây.",

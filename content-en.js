@@ -10,7 +10,7 @@ window.CONTENT_EN = {
     eyebrow: "About",
     title: "Small tools that take the repetition out of design work",
     lead:
-      "QuickForm is a set of plugins, panels and scripts for Photoshop, Illustrator and After Effects. Every tool starts from a real, repetitive task in day-to-day work, and is shared with the community for free.",
+      "QuickForm shares plugins, apps and AI skills for designers and content creators. Every tool starts from a real, repetitive task in day-to-day work, and is shared with the community for free.",
     story: [
       "Anyone who has done design for a while knows the tasks you repeat hundreds of times a week: copying effects from one layer to another, renaming artboards one by one, typing names onto name cards, building a lunar calendar for Tết… Each one is small, but together they add up to hours of manual work.",
       "QuickForm started from exactly those tasks. When something gets repeated often enough, it becomes a tool: one click instead of ten. Tools that hold up in real work get packaged, documented in plain language and published here.",
