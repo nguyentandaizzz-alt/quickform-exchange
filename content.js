@@ -176,9 +176,10 @@ window.CONTENT = {
     //  qr:   đường dẫn ảnh QR, vd "img/qr-bank.png" (bỏ ảnh vào website/img/)
     //  link: đường dẫn trang ủng hộ (PayPal, Ko-fi, Buy Me a Coffee…)
     methods: [
-      { name: "Chuyển khoản ngân hàng", note: "Quét mã VietQR bằng app ngân hàng bất kỳ.", bank: "", account: "", holder: "", qr: "" },
-      { name: "Ví MoMo", note: "Quét mã hoặc chuyển tới số điện thoại.", account: "", holder: "", qr: "" },
-      { name: "PayPal / quốc tế", note: "Dành cho bạn ở nước ngoài.", link: "" },
+      { name: "Chuyển khoản ngân hàng", note: "Quét mã VietQR bằng app ngân hàng bất kỳ.", bank: "Vietcombank", account: "1018124960", holder: "NGUYỄN TẤN ĐẠI", qr: "assets/qr-bank.png" },
+      // Chưa dùng: điền thông tin rồi bỏ dấu // ở đầu dòng để hiện lại
+      // { name: "Ví MoMo", note: "Quét mã hoặc chuyển tới số điện thoại.", account: "", holder: "", qr: "" },
+      // { name: "PayPal / quốc tế", note: "Dành cho bạn ở nước ngoài.", link: "" },
     ],
     other: [
       "**Chia sẻ** trang này cho bạn bè, đồng nghiệp làm thiết kế.",
