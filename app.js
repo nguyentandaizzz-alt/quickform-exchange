@@ -178,15 +178,27 @@
     view.querySelectorAll(".cat").forEach((b) => b.classList.toggle("on", b.dataset.app ? state.apps.size === 1 && state.apps.has(b.dataset.app) : !state.apps.size));
   }
 
+  // Các bước cài kèm hình (hình vẽ trong guide-art.js). arts: tên hình theo thứ tự bước
+  const ZIP_ARTS = ["extract", "folder", "copy", "open"];
+  const MAC_ARTS = ["macUnzip", "macRun", "macDone"];
+  const art = (name, o) => (window.GuideArt ? GuideArt(name, Object.assign({ app: t("install.anyApp"), host: "Photoshop / Illustrator", zip: "plugin.zip", lang }, o)) : "");
+  const picSteps = (items, arts, o) => `<ol class="steps pics">${items.map((s, i) => `<li>${art(arts[i], o)}<span>${fmt(s)}</span></li>`).join("")}</ol>`;
+  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop() });
+  const isZipPanel = (p) => p.type === "Panel CEP" && /\.zip$/.test(p.download || "") && L(p, "install").length === ZIP_ARTS.length;
+
   // Không có bản Mac thì ghi rõ chỉ có Windows
   const osName = (p) => (p.downloadMac ? "Windows, macOS" : t("d.winOnly"));
   // Hướng dẫn khi bị cảnh báo bảo mật (chữ ở install.security trong content.js)
-  function securityBox(mac) {
+  // Hình đặt trên, chữ chi tiết ở dưới. Cảnh báo SmartScreen chỉ hiện ở trang có file .exe (o trống = trang chung)
+  function securityBox(mac, o) {
     const X = (C().install || {}).security;
     if (!X) return "";
-    const list = (items) => `<ul>${items.map((s) => `<li>${fmt(s)}</li>`).join("")}</ul>`;
-    return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${fmt(X.lead)}</p>
-      ${mac ? "<h4>Windows</h4>" : ""}${list(X.win)}${mac ? `<h4>Mac</h4>${list(X.mac)}` : ""}</section>`;
+    const list = (a) => `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
+    const fig = (name, i) => `<figure>${art(name, o)}<figcaption>${esc(X.pics[i])}</figcaption></figure>`;
+    const exe = !o || /\.exe$/i.test(o.zip);
+    return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${esc(X.lead)}</p>
+      <h4>Windows</h4><div class="sec-pics">${fig("chrome", 0)}${fig("unblock", 1)}${exe ? fig("smartscreen", 3) : ""}</div>${list(X.win)}
+      ${mac ? `<h4>Mac</h4><div class="sec-pics">${fig("macAllow", 2)}</div>${list(X.mac)}` : ""}</section>`;
   }
 
   // ---------- Detail ----------
@@ -215,9 +227,9 @@
         <h3>${t("d.about")}</h3><p>${esc(L(p, "description"))}</p>
         ${p.shortcut ? `<h3>${t("d.shortcut")}</h3><p>${p.shortcut.split("·").map((k) => k.trim().split("+").map((x) => `<kbd>${esc(x)}</kbd>`).join(" + ")).join(" &nbsp;&nbsp; ")}</p>` : ""}
         <h3>${t("d.features")}</h3><ul class="feat">${L(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
-      install: `<h3>${t("d.stepsWin")}</h3><ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
-        ${p.installMac ? `<h3>${t("d.stepsMac")}</h3><ol class="steps">${L(p, "installMac").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>` : ""}
-        ${securityBox(!!p.downloadMac)}
+      install: `${securityBox(!!p.downloadMac, artOf(p, p.download))}
+        <h3>${t("d.stepsWin")}</h3>${isZipPanel(p) ? picSteps(L(p, "install"), ZIP_ARTS, artOf(p, p.download)) : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
+        ${p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : ""}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
           guide: `<a class="link" href="#/install/${GUIDE_ID[p.type] || ""}">${esc(t("d.guideFor", { type: ty }))}</a>`,
@@ -338,16 +350,16 @@
     view.innerHTML = `<div class="wrap page wide">
       ${pageHead(t("page.support"), I.title, I.lead)}
       <div class="type-switch" role="tablist">${types.map((ty) => `<a href="#/install/${ty.id}" role="tab" aria-selected="${ty.id === sub}"><span class="apps">${appMarks(ty.apps)}</span>${esc(ty.name)}</a>`).join("")}</div>
+      ${securityBox(true)}
       <section class="note-box">
         <h3>${t("install.before")}</h3>
         <ul>${(I.before || []).map((b) => `<li>${fmt(b)}</li>`).join("")}</ul>
       </section>
-      ${securityBox(true)}
       ${types.map((ty) => `
         <section class="p-sec guide" id="g-${ty.id}">
           <div class="guide-head"><span class="apps">${appMarks(ty.apps)}</span><h2>${esc(ty.name)}</h2></div>
           <p class="muted">${fmt(ty.summary)}</p>
-          <ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>
+          ${ty.id === "cep" ? picSteps(ty.steps, ZIP_ARTS) : `<ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>`}
           ${ty.note ? `<p class="hint">${fmt(ty.note)}</p>` : ""}
           ${ty.uninstall ? `<details class="faq"><summary>${t("install.uninstall")}</summary><p>${fmt(ty.uninstall)}</p></details>` : ""}
         </section>`).join("")}

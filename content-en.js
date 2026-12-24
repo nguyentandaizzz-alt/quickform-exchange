@@ -48,6 +48,7 @@ window.CONTENT_EN = {
     ],
     security: {
       title: "Security warnings when installing",
+      pics: ["Chrome blocks the download: click 1, 2, 3", "Windows blocks extracting: tick Unblock", "Mac blocks the installer: click Open Anyway", "Windows blocks an .exe: click More info, then Run anyway"],
       lead: "QuickForm files don't have a paid certificate, so your computer may warn you. Only follow these steps for files you downloaded from this site.",
       win: [
         "**Chrome says \"Suspicious download blocked\":** click the download icon at the top right, click the **›** arrow next to the file name, then choose **Download suspicious file** or **Keep**. If there is no such button, press **Ctrl+J** and click **⋮** next to the file.",

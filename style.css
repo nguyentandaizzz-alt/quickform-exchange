@@ -478,3 +478,14 @@ body.menu-open .m-nav { display: flex; flex-direction: column; padding: 8px 16px
 
 /* Câu giới thiệu: chia dòng đều, không rớt một chữ */
 .feature-text p { text-wrap: balance; }
+
+/* Bước cài kèm hình */
+.guide-art { display: block; width: 100%; height: auto; border-radius: 10px; }
+.steps.pics { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.steps.pics li { display: grid; grid-template-columns: auto 1fr; gap: 14px 12px; padding: 14px; align-content: start; }
+.steps.pics .guide-art { grid-column: 1/-1; grid-row: 1; }
+.steps.pics li > span { overflow-wrap: anywhere; }
+.sec-pics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0 4px; }
+.sec-pics figure { margin: 0; }
+.sec-pics figcaption { color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
+@media (max-width: 720px) { .steps.pics, .sec-pics { grid-template-columns: 1fr; } }

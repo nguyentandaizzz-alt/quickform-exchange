@@ -14,6 +14,7 @@ Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không
 | `intro.js` | Animation logo trên banner (`QF_CONFIG`: tốc độ, thời gian lặp) |
 | `downloads/` | File cài nhỏ của plugin (file lớn thì để ở GitHub Releases) |
 | `img/` | Ảnh chụp màn hình của từng plugin |
+| `guide-art.js` | Hình minh hoạ từng bước cài (SVG, tự đổi tên plugin và ngôn ngữ) |
 | `assets/` | Logo, icon và màu thương hiệu QuickForm |
 
 > Mỗi lần sửa file `.js` hoặc `.css`, đổi số sau `?v=` trong `index.html` để người xem nhận bản mới ngay.

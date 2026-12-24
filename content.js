@@ -47,6 +47,7 @@ window.CONTENT = {
     ],
     security: {
       title: "Bị cảnh báo bảo mật khi cài",
+      pics: ["Chrome chặn tải: bấm theo thứ tự 1, 2, 3", "Windows chặn giải nén: tick Unblock", "Mac chặn file cài: bấm Open Anyway", "Windows chặn file .exe: bấm Thông tin thêm, rồi Vẫn chạy"],
       lead: "File QuickForm chưa có chứng chỉ trả phí nên máy có thể cảnh báo. Chỉ làm các bước dưới đây với file bạn tải từ trang này.",
       win: [
         "**Chrome báo \"Đã chặn hoạt động tải xuống đáng ngờ\":** bấm biểu tượng tải xuống ở góc trên bên phải, bấm mũi tên **›** cạnh tên file, rồi chọn tải tệp đáng ngờ xuống (**Download suspicious file**) hoặc **Giữ lại** (**Keep**). Không thấy nút thì nhấn **Ctrl+J**, bấm **⋮** cạnh file.",
