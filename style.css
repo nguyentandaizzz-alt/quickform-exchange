@@ -473,3 +473,6 @@ body.menu-open .m-nav { display: flex; flex-direction: column; padding: 8px 16px
 .security { margin: 24px 0; }
 .security p { color: var(--text-secondary); font-size: 14px; margin: 0 0 12px; }
 .security h4 { font-size: 14px; margin: 16px 0 8px; color: var(--brand); }
+
+/* Câu giới thiệu: chia dòng đều, không rớt một chữ */
+.feature-text p { text-wrap: balance; }

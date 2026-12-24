@@ -9,7 +9,7 @@ window.CONTENT = {
     eyebrow: "Giới thiệu",
     title: "Công cụ nhỏ, bớt việc lặp lại cho dân thiết kế",
     lead:
-      "QuickForm là bộ plugin, panel và script tự build cho Photoshop, Illustrator và After Effects. Mỗi công cụ sinh ra từ một việc lặp đi lặp lại có thật trong công việc hằng ngày, và được chia sẻ miễn phí cho cộng đồng.",
+      "QuickForm là bộ plugin, panel và script dành cho Photoshop, Illustrator và After Effects. Mỗi công cụ sinh ra từ một việc lặp đi lặp lại có thật trong công việc hằng ngày, và được chia sẻ miễn phí cho cộng đồng.",
     story: [
       "Làm thiết kế lâu, ai cũng có những thao tác lặp lại hàng trăm lần mỗi tuần: copy hiệu ứng từ layer này sang layer khác, đặt tên lại từng artboard, gõ tên khách vào từng tấm thẻ, dựng lịch âm cho mùa Tết… Từng việc thì nhỏ, nhưng cộng lại là nhiều giờ làm tay.",
       "QuickForm bắt đầu từ chính những việc đó. Khi một thao tác bị lặp lại đủ nhiều, nó được viết thành công cụ: bấm một lần thay cho mười lần. Công cụ nào dùng ổn trong công việc thật thì được đóng gói, viết hướng dẫn tiếng Việt và đưa lên đây.",
@@ -23,7 +23,7 @@ window.CONTENT = {
     ],
     process: [
       { title: "Gặp việc lặp lại", text: "Ghi lại thao tác tốn thời gian trong công việc thật." },
-      { title: "Viết công cụ", text: "Build thành plugin UXP, panel CEP hoặc script cho đúng phần mềm." },
+      { title: "Viết công cụ", text: "Phát triển thành plugin UXP, panel CEP hoặc script cho đúng phần mềm." },
       { title: "Dùng thử thật", text: "Chạy trên file làm việc hằng ngày, sửa đến khi ổn định." },
       { title: "Chia sẻ", text: "Đóng gói bộ cài, viết hướng dẫn tiếng Việt và đăng lên đây." },
     ],
@@ -83,7 +83,7 @@ window.CONTENT = {
         summary: "Panel mở trong **Window → Extensions** của Photoshop / Illustrator.",
         steps: [
           "Chạy file **Setup** trong bộ cài (hoặc chép thư mục panel vào `C:\\Program Files (x86)\\Common Files\\Adobe\\CEP\\extensions`).",
-          "Chạy file `Unlock Plugin Adobe.reg` đi kèm → bấm **Yes** để cho phép panel tự build chạy được.",
+          "Chạy file `Unlock Plugin Adobe.reg` đi kèm → bấm **Yes** để cho phép panel chưa ký số chạy được.",
           "Mở Photoshop / Illustrator → **Window → Extensions** (bản mới: **Window → Extensions (Legacy)**) → chọn tên panel.",
         ],
         note: "File .reg chỉ bật chế độ cho phép chạy panel chưa ký số (PlayerDebugMode) trong `HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.*`. Chỉ cần chạy một lần trên mỗi máy.",
@@ -123,7 +123,7 @@ window.CONTENT = {
         items: [
           { q: "Công cụ có thật sự miễn phí không?", a: "Có. Tất cả công cụ trên trang đều miễn phí, không cần tài khoản, không có bản trả phí ẩn." },
           { q: "Tôi có được dùng cho công việc thương mại không?", a: "Được. Bạn dùng công cụ để làm sản phẩm cho mình hay cho khách hàng đều được. Chỉ xin đừng bán lại hay đăng lại bộ cài ở nơi khác (xem Điều khoản)." },
-          { q: "Ai làm ra các công cụ này?", a: "QuickForm là dự án cá nhân, tự build và tự dùng trong công việc thiết kế hằng ngày trước khi chia sẻ. Xem thêm ở trang Giới thiệu." },
+          { q: "Ai làm ra các công cụ này?", a: "QuickForm là dự án cá nhân. Mỗi công cụ đều được dùng trong công việc thiết kế hằng ngày trước khi chia sẻ. Xem thêm ở trang Giới thiệu." },
         ],
       },
       {
@@ -139,7 +139,7 @@ window.CONTENT = {
         name: "An toàn & dữ liệu",
         items: [
           { q: "Công cụ có gửi file thiết kế của tôi đi đâu không?", a: "Không. Công cụ chạy trực tiếp trong phần mềm Adobe trên máy bạn và làm việc với file đang mở." },
-          { q: "Vì sao Windows hoặc phần mềm diệt virus cảnh báo?", a: "Bộ cài tự build chưa có chữ ký số trả phí nên có thể bị cảnh báo. Chỉ tải từ trang này; nếu không chắc, hãy liên hệ trước khi chạy." },
+          { q: "Vì sao Windows hoặc phần mềm diệt virus cảnh báo?", a: "Bộ cài QuickForm chưa có chữ ký số trả phí nên có thể bị cảnh báo. Chỉ tải từ trang này; nếu không chắc, hãy liên hệ trước khi chạy." },
           { q: "File .reg đi kèm làm gì?", a: "Nó bật chế độ cho phép Photoshop / Illustrator chạy panel CEP chưa ký số (PlayerDebugMode). Không thay đổi gì khác trên máy." },
         ],
       },

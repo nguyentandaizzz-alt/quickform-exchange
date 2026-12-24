@@ -10,7 +10,7 @@ window.CONTENT_EN = {
     eyebrow: "About",
     title: "Small tools that take the repetition out of design work",
     lead:
-      "QuickForm is a set of self-built plugins, panels and scripts for Photoshop, Illustrator and After Effects. Every tool starts from a real, repetitive task in day-to-day work, and is shared with the community for free.",
+      "QuickForm is a set of plugins, panels and scripts for Photoshop, Illustrator and After Effects. Every tool starts from a real, repetitive task in day-to-day work, and is shared with the community for free.",
     story: [
       "Anyone who has done design for a while knows the tasks you repeat hundreds of times a week: copying effects from one layer to another, renaming artboards one by one, typing names onto name cards, building a lunar calendar for Tết… Each one is small, but together they add up to hours of manual work.",
       "QuickForm started from exactly those tasks. When something gets repeated often enough, it becomes a tool: one click instead of ten. Tools that hold up in real work get packaged, documented in plain language and published here.",
@@ -84,7 +84,7 @@ window.CONTENT_EN = {
         summary: "Panels opened from **Window → Extensions** in Photoshop / Illustrator.",
         steps: [
           "Run the **Setup** file in the package (or copy the panel folder to `C:\\Program Files (x86)\\Common Files\\Adobe\\CEP\\extensions`).",
-          "Run the included `Unlock Plugin Adobe.reg` → click **Yes** to allow self-built panels to run.",
+          "Run the included `Unlock Plugin Adobe.reg` → click **Yes** to allow unsigned panels to run.",
           "Open Photoshop / Illustrator → **Window → Extensions** (newer versions: **Window → Extensions (Legacy)**) → choose the panel.",
         ],
         note: "The .reg file only enables running unsigned CEP panels (PlayerDebugMode) under `HKEY_CURRENT_USER\\Software\\Adobe\\CSXS.*`. You only need to run it once per computer.",
@@ -140,7 +140,7 @@ window.CONTENT_EN = {
         name: "Safety & data",
         items: [
           { q: "Do the tools send my design files anywhere?", a: "No. The tools run inside your Adobe app on your computer and only work with the file you have open." },
-          { q: "Why does Windows or my antivirus show a warning?", a: "Self-built installers don't have a paid code-signing certificate, so they can be flagged. Only download from this site, and get in touch first if you're unsure." },
+          { q: "Why does Windows or my antivirus show a warning?", a: "QuickForm installers don't have a paid code-signing certificate, so they can be flagged. Only download from this site, and get in touch first if you're unsure." },
           { q: "What does the included .reg file do?", a: "It lets Photoshop / Illustrator run unsigned CEP panels (PlayerDebugMode). It doesn't change anything else on your computer." },
         ],
       },
