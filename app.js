@@ -4,7 +4,7 @@
   P.forEach((p) => { if (p.download === "#") p.download = ""; });
   const S0 = window.SITE || {};
   const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects", cc: "CapCut" };
-  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae", cc: "Cc" };
+  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae", cc: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"/></svg>' };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const view = $("#view");
@@ -51,6 +51,8 @@
   };
   let gid = 0;
   function icon(p, cls = "icon", animated = false) {
+    // Có icon thật của app thì dùng, chưa có mới vẽ theo glyph
+    if (p.icon) return `<img class="${cls}" src="${esc(p.icon)}" alt="${esc(p.name)}" width="256" height="256">`;
     const id = "qg" + ++gid;
     return `<svg class="${cls}" viewBox="0 0 256 256" role="img" aria-label="${esc(p.name)}"><defs><linearGradient id="${id}" x2="0" y2="1"><stop stop-color="#152A22"/><stop offset="1" stop-color="#091310"/></linearGradient></defs><rect x="8" y="8" width="240" height="240" rx="57" fill="url(#${id})" stroke="#34D399" stroke-width="7"/><circle cx="100" cy="100" r="43" fill="#49CE99" opacity=".92"/><circle cx="156" cy="100" r="43" fill="#49CE99" opacity=".86"/><circle cx="100" cy="156" r="43" fill="#16945F" opacity=".92"/><circle cx="156" cy="156" r="43" fill="#16945F" opacity=".86"/>${(animated && GLYPHS_ANIM[p.glyph]) || GLYPHS[p.glyph] || ""}</svg>`;
   }

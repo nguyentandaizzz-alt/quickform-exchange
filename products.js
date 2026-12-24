@@ -1,6 +1,7 @@
 // ============================================================
 //  DANH SÁCH SẢN PHẨM — sửa file này để thêm / bớt plugin.
 //  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects | "cc" CapCut
+//  icon:   file icon thật của app, vd "img/icon-abc.png". Không có thì web vẽ theo glyph
 //  glyph:  hình trong icon: copy | rename | fill | calendar | bolt | wave
 //  download: link tải (sau này trỏ tới GitHub Releases), "" hoặc "#" = sắp ra mắt
 //  downloadMac: link tải bản cho Mac (tuỳ chọn), không có thì web ghi "Chỉ có Windows"
@@ -15,6 +16,7 @@
 window.PRODUCTS = [
   {
     id: "capcut-packer",
+    icon: "img/icon-capcut-packer.png",
     name: "CapCut Packer",
     version: "1.0.0",
     apps: ["cc"],
@@ -123,6 +125,7 @@ window.PRODUCTS = [
   },
   {
     id: "auto-rename-artboards",
+    icon: "img/icon-auto-rename-artboards.png",
     name: "Auto Rename Artboards",
     version: "1.1",
     apps: ["ps"],
@@ -168,6 +171,7 @@ window.PRODUCTS = [
   },
   {
     id: "text-image-auto-fill",
+    icon: "img/icon-auto-fill-name.png",
     name: "Auto Fill Name v3",
     version: "3.0.1",
     apps: ["ai"],
@@ -232,6 +236,7 @@ window.PRODUCTS = [
   },
   {
     id: "auto-calendar-vn",
+    icon: "img/icon-auto-calendar-vn.png",
     name: "Auto Calendar VN",
     version: "2.4.0",
     apps: ["ai"],

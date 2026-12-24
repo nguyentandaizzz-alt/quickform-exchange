@@ -248,7 +248,7 @@ window.CONTENT_EN = {
       {
         h: "Trademarks",
         p: [
-          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. CapCut is a trademark of its respective owner. QuickForm is an independent project, not affiliated with or endorsed by these companies. The Ps / Ai / Ae / Cc marks on this site only indicate which app a tool runs in.",
+          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. CapCut is a trademark of its respective owner. QuickForm is an independent project, not affiliated with or endorsed by these companies. The Ps / Ai / Ae marks and the CapCut logo on this site only indicate which app a tool runs in.",
         ],
       },
       {

@@ -252,7 +252,7 @@ window.CONTENT = {
       {
         h: "Thương hiệu",
         p: [
-          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. CapCut là thương hiệu của chủ sở hữu tương ứng. QuickForm là dự án độc lập, không liên kết và không được các hãng này bảo trợ. Các ký hiệu Ps / Ai / Ae / Cc trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
+          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. CapCut là thương hiệu của chủ sở hữu tương ứng. QuickForm là dự án độc lập, không liên kết và không được các hãng này bảo trợ. Các ký hiệu Ps / Ai / Ae và logo CapCut trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
         ],
       },
       {
