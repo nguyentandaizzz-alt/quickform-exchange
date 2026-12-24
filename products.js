@@ -138,13 +138,12 @@ window.PRODUCTS = [
     ],
     requirements: "Photoshop CC 2019 trở lên · Windows",
     install: [
-      "Tắt Photoshop, tải file .zip và giải nén (chuột phải → Extract All).",
-      "Bấm Windows + R, dán %APPDATA%\\Adobe rồi Enter. Mở thư mục CEP → extensions, chưa có thì tự tạo đúng tên.",
-      "Chép nguyên thư mục Auto Rename Artboards vào extensions. Có bản cũ ở đó thì xoá trước.",
-      "Mở Photoshop → Window → Extensions (hoặc Extensions (legacy)) → Auto Rename Artboards.",
+      "Tắt Photoshop. Tải file .zip, chuột phải vào file → Extract All (Giải nén tất cả).",
+      "Mở thư mục vừa giải nén, bấm đúp file CAI DAT - bam dup vao day.bat. Đợi hiện DA CAI XONG!",
+      "Mở Photoshop → Window → Extensions (bản mới: Extensions (Legacy)) → Auto Rename Artboards.",
     ],
     changelog: [
-      { v: "1.1", note: "Thêm nút Ủng hộ và file CSV mẫu, cài bằng cách chép thư mục, không cần quyền admin." },
+      { v: "1.1", note: "Thêm nút Ủng hộ và file CSV mẫu, bấm một file là tự cài, không cần quyền admin." },
     ],
     en: {
       tagline: "Batch-rename Photoshop artboards from a list in a CSV file.",
@@ -157,12 +156,11 @@ window.PRODUCTS = [
       ],
       requirements: "Photoshop CC 2019 or later · Windows",
       install: [
-        "Close Photoshop, download the .zip and unzip it (right-click → Extract All).",
-        "Press Windows + R, paste %APPDATA%\\Adobe and press Enter. Open CEP → extensions; create those folders if missing.",
-        "Copy the whole Auto Rename Artboards folder into extensions. Delete any older copy there first.",
-        "Open Photoshop → Window → Extensions (or Extensions (legacy)) → Auto Rename Artboards.",
+        "Close Photoshop. Download the .zip, then right-click it → Extract All.",
+        "Open the extracted folder and double-click CAI DAT - bam dup vao day.bat. Wait for DA CAI XONG! (installed).",
+        "Open Photoshop → Window → Extensions (newer versions: Extensions (Legacy)) → Auto Rename Artboards.",
       ],
-      changelog: ["Added a Support button and a sample CSV; installs by copying a folder, no admin rights needed."],
+      changelog: ["Added a Support button and a sample CSV; one-click install, no admin rights needed."],
     },
     download: "downloads/AutoRenameArtboards-Windows.zip",
     video: "",
@@ -190,9 +188,8 @@ window.PRODUCTS = [
     requirements: "Illustrator CC 2017 trở lên · Windows, macOS · cần Internet",
     install: [
       "Tắt Illustrator. Tải file .zip, chuột phải vào file → Extract All (Giải nén tất cả).",
-      "Bấm phím Windows + R, dán %APPDATA%\\Adobe rồi bấm Enter. Mở thư mục CEP, rồi mở extensions. Chưa có thư mục nào thì tự tạo đúng tên đó.",
-      "Chép nguyên thư mục Auto Fill Name v3 vào trong extensions. Có thư mục cũ cùng tên thì xoá trước. Đừng sửa file nào bên trong.",
-      "Mở Illustrator → Window → Extensions → Auto Fill Name v3.",
+      "Mở thư mục vừa giải nén, bấm đúp file CAI DAT - bam dup vao day.bat. Đợi hiện DA CAI XONG!",
+      "Mở Illustrator → Window → Extensions (bản mới: Extensions (Legacy)) → Auto Fill Name v3.",
     ],
     installMac: [
       "Tắt Illustrator, tải AutoFillName-v3-Mac.zip và giải nén, giữ nguyên các file cạnh nhau.",
@@ -217,9 +214,8 @@ window.PRODUCTS = [
       requirements: "Illustrator CC 2017 or later · Windows, macOS · Internet required",
       install: [
         "Close Illustrator. Download the .zip, then right-click it → Extract All.",
-        "Press Windows + R, paste %APPDATA%\\Adobe and press Enter. Open the CEP folder, then extensions. Create any missing folder with exactly that name.",
-        "Copy the whole Auto Fill Name v3 folder into extensions. Delete an older folder with the same name first. Don't change any file inside it.",
-        "Open Illustrator → Window → Extensions → Auto Fill Name v3.",
+        "Open the extracted folder and double-click CAI DAT - bam dup vao day.bat. Wait for DA CAI XONG! (installed).",
+        "Open Illustrator → Window → Extensions (newer versions: Extensions (Legacy)) → Auto Fill Name v3.",
       ],
       installMac: [
         "Close Illustrator, download AutoFillName-v3-Mac.zip and unzip it, keeping the files next to each other.",
@@ -256,9 +252,8 @@ window.PRODUCTS = [
     requirements: "Illustrator CC 2019 trở lên · Windows · cần Internet",
     install: [
       "Tắt Illustrator. Tải file .zip, chuột phải vào file → Extract All (Giải nén tất cả).",
-      "Bấm phím Windows + R, dán %APPDATA%\\Adobe rồi bấm Enter. Mở thư mục CEP, rồi mở extensions. Chưa có thư mục nào thì tự tạo đúng tên đó.",
-      "Chép nguyên thư mục Auto Calendar VN vào trong extensions. Có thư mục cũ cùng tên thì xoá trước. Đừng sửa file nào bên trong.",
-      "Mở Illustrator → Window → Extensions → Auto Calendar VN.",
+      "Mở thư mục vừa giải nén, bấm đúp file CAI DAT - bam dup vao day.bat. Đợi hiện DA CAI XONG!",
+      "Mở Illustrator → Window → Extensions (bản mới: Extensions (Legacy)) → Auto Calendar VN.",
     ],
     changelog: [
       { v: "2.4.0", note: "Thêm nút Cập nhật để tải lại bản mới ngay trong panel." },
@@ -279,9 +274,8 @@ window.PRODUCTS = [
       requirements: "Illustrator CC 2019 or later · Windows · Internet required",
       install: [
         "Close Illustrator. Download the .zip, then right-click it → Extract All.",
-        "Press Windows + R, paste %APPDATA%\\Adobe and press Enter. Open the CEP folder, then extensions. Create any missing folder with exactly that name.",
-        "Copy the whole Auto Calendar VN folder into extensions. Delete an older folder with the same name first. Don't change any file inside it.",
-        "Open Illustrator → Window → Extensions → Auto Calendar VN.",
+        "Open the extracted folder and double-click CAI DAT - bam dup vao day.bat. Wait for DA CAI XONG! (installed).",
+        "Open Illustrator → Window → Extensions (newer versions: Extensions (Legacy)) → Auto Calendar VN.",
       ],
       changelog: [
         "Added an Update button that reloads the latest version inside the panel.",
@@ -329,6 +323,23 @@ window.PRODUCTS = [
 
 // Thông tin thương hiệu / liên hệ — sửa tại đây
 window.SITE = {
+  // Người làm: hiện ở trang Giới thiệu. photo để trống thì không hiện ảnh
+  maker: {
+    name: "Nguyễn Đại",
+    role: "Người làm QuickForm · TP. Hồ Chí Minh",
+    photo: "assets/nguyen-dai.jpg",
+    bio: [
+      "Mình là Đại, làm media creative và dựng công cụ cho chính công việc hằng ngày. Việc nào phải làm tay quá nhiều lần thì mình tìm cách để máy làm thay.",
+      "QuickForm là nơi mình chia sẻ lại những công cụ đó, kèm hướng dẫn tiếng Việt. Bạn gặp lỗi hay cần thêm tính năng gì, cứ nhắn mình.",
+    ],
+    en: {
+      role: "Maker of QuickForm · Ho Chi Minh City",
+      bio: [
+        "I'm Đại. I work in creative media and make tools for my own day-to-day work. When something has to be done by hand too many times, I look for a way to let the computer do it.",
+        "QuickForm is where I share those tools, with guides in Vietnamese and English. If you hit a bug or need a feature, just message me.",
+      ],
+    },
+  },
   brand: "QuickForm",
   author: "QuickForm",
   slogan: "Less friction. More creation.",

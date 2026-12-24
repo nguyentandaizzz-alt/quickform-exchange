@@ -40,7 +40,7 @@ window.CONTENT_EN = {
   // ---------------- INSTALL GUIDE ----------------
   install: {
     title: "Installation guide",
-    lead: "QuickForm tools come in 3 types, and each installs a little differently. Check the tool's type on its detail page (UXP Plugin, CEP Panel or ScriptUI Panel), then follow the matching section below.",
+    lead: "QuickForm tools come in 4 types, and each installs a little differently. Check the tool's type on its detail page (UXP Plugin, CEP Panel, ScriptUI Panel or Windows app), then follow the matching section below.",
     before: [
       "Most installers are for **Windows 10/11**. Tools with a **Mac** version show an extra **Download for Mac** button on their page.",
       "**Fully close the Adobe app** before installing, and reopen it afterwards.",
@@ -56,12 +56,22 @@ window.CONTENT_EN = {
         "**Your browser says the file is dangerous or has a virus:** stop and don't open it. Send a screenshot through the Contact page.",
         "**Windows blocks extracting:** right-click the .zip → **Properties** → tick **Unblock** → **OK**, then extract again.",
         "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. Only apps that come as an .exe show this, such as CapCut Packer.",
+        "**The .bat file shows \"Open File - Security Warning\":** click **Run**. PCs with Smart App Control turned on block .bat files completely; in that case, copy the folder by hand.",
         "**Your antivirus deletes or quarantines the file:** don't turn your antivirus off. Send a screenshot of the warning through the Contact page so it can be checked.",
       ],
       mac: [
         "**macOS 15 or later:** open the installer once and click **Done**. Go to **System Settings → Privacy & Security**, scroll down, click **Open Anyway** and enter your Mac password.",
         "**macOS 14 or earlier:** right-click the installer → **Open** → **Open**.",
         "**No Open Anyway button:** open the installer once more, then go back to Privacy & Security.",
+      ],
+    },
+    manualCopy: {
+      title: "Can't run the .bat file? Copy the folder by hand",
+      steps: [
+        "Close your Adobe app. Right-click the downloaded .zip → **Extract All**.",
+        "Press **Windows + R**, paste `%APPDATA%\\Adobe` and press Enter. Open the `CEP` folder, then `extensions`. Create any missing folder with exactly that name.",
+        "Copy the whole panel folder into `extensions`. Delete an older folder with the same name first.",
+        "Open Photoshop / Illustrator → **Window → Extensions** (newer versions: **Window → Extensions (Legacy)**) → choose the panel.",
       ],
     },
     types: [
@@ -86,8 +96,7 @@ window.CONTENT_EN = {
         summary: "Panels opened from **Window → Extensions** in Photoshop / Illustrator.",
         steps: [
           "Close your Adobe app. Right-click the downloaded .zip → **Extract All**.",
-          "Press **Windows + R**, paste `%APPDATA%\\Adobe` and press Enter. Open the `CEP` folder, then `extensions`. Create any missing folder with exactly that name.",
-          "Copy the whole panel folder into `extensions`. Delete an older folder with the same name first.",
+          "Open the extracted folder and double-click `CAI DAT - bam dup vao day.bat`. Wait for **DA CAI XONG!** (installed).",
           "Open Photoshop / Illustrator → **Window → Extensions** (newer versions: **Window → Extensions (Legacy)**) → choose the panel.",
         ],
         note: "Don't edit, add or rename any file inside the panel folder. That breaks its signature and the app may not open the panel. Mac versions have their own steps on each tool's page.",

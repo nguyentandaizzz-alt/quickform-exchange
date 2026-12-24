@@ -39,7 +39,7 @@ window.CONTENT = {
   // ---------------- HƯỚNG DẪN CÀI ----------------
   install: {
     title: "Hướng dẫn cài đặt",
-    lead: "Công cụ QuickForm có 3 loại, mỗi loại cài một kiểu. Xem loại của công cụ ở trang chi tiết (ví dụ: Plugin UXP, Panel CEP, ScriptUI Panel), rồi làm theo phần tương ứng bên dưới.",
+    lead: "Công cụ QuickForm có 4 loại, mỗi loại cài một kiểu. Xem loại của công cụ ở trang chi tiết (ví dụ: Plugin UXP, Panel CEP, ScriptUI Panel, Ứng dụng Windows), rồi làm theo phần tương ứng bên dưới.",
     before: [
       "Đa số bộ cài dành cho **Windows 10/11**. Công cụ nào có bản **Mac** thì trang chi tiết có thêm nút **Tải cho Mac**.",
       "**Tắt hẳn phần mềm Adobe** trước khi cài, rồi mở lại sau khi cài xong.",
@@ -55,12 +55,22 @@ window.CONTENT = {
         "**Trình duyệt báo file nguy hiểm hoặc có virus:** dừng lại, đừng mở file. Chụp màn hình gửi qua trang Liên hệ.",
         "**Giải nén bị Windows chặn:** chuột phải vào file .zip → **Properties** → tick **Unblock** → **OK**, rồi giải nén lại.",
         "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Chỉ gặp với ứng dụng có file .exe, như CapCut Packer.",
+        "**Bấm file .bat hiện hộp \"Open File - Security Warning\":** bấm **Run** (Chạy). Máy bật Smart App Control sẽ chặn hẳn file .bat, khi đó cài theo cách chép tay.",
         "**Phần mềm diệt virus xoá hoặc cách ly file:** đừng tắt phần mềm diệt virus. Chụp lại cảnh báo và gửi qua trang Liên hệ để kiểm tra.",
       ],
       mac: [
         "**macOS 15 trở lên:** mở file cài một lần, bấm **Done**. Vào **System Settings → Privacy & Security**, kéo xuống, bấm **Open Anyway** rồi nhập mật khẩu máy.",
         "**macOS 14 trở xuống:** chuột phải vào file cài → **Open** → **Open**.",
         "**Không thấy nút Open Anyway:** mở lại file cài một lần nữa rồi quay lại trang Privacy & Security.",
+      ],
+    },
+    manualCopy: {
+      title: "Không chạy được file .bat? Cài bằng cách chép tay",
+      steps: [
+        "Tắt phần mềm Adobe. Chuột phải vào file .zip vừa tải → **Extract All** (Giải nén tất cả).",
+        "Bấm **Windows + R**, dán `%APPDATA%\\Adobe` rồi bấm Enter. Mở thư mục `CEP`, rồi `extensions`. Chưa có thư mục nào thì tự tạo đúng tên đó.",
+        "Chép nguyên thư mục của panel vào `extensions`. Có thư mục cũ cùng tên thì xoá trước.",
+        "Mở Photoshop / Illustrator → **Window → Extensions** (bản mới: **Window → Extensions (Legacy)**) → chọn tên panel.",
       ],
     },
     types: [
@@ -85,8 +95,7 @@ window.CONTENT = {
         summary: "Panel mở trong **Window → Extensions** của Photoshop / Illustrator.",
         steps: [
           "Tắt phần mềm Adobe. Chuột phải vào file .zip vừa tải → **Extract All** (Giải nén tất cả).",
-          "Bấm **Windows + R**, dán `%APPDATA%\\Adobe` rồi bấm Enter. Mở thư mục `CEP`, rồi `extensions`. Chưa có thư mục nào thì tự tạo đúng tên đó.",
-          "Chép nguyên thư mục của panel vào `extensions`. Có thư mục cũ cùng tên thì xoá trước.",
+          "Mở thư mục vừa giải nén, bấm đúp file `CAI DAT - bam dup vao day.bat`. Đợi hiện **DA CAI XONG!**",
           "Mở Photoshop / Illustrator → **Window → Extensions** (bản mới: **Window → Extensions (Legacy)**) → chọn tên panel.",
         ],
         note: "Đừng sửa, thêm hay đổi tên file nào bên trong thư mục panel. Chữ ký sẽ hỏng và phần mềm có thể không mở panel. Bản Mac có cách cài riêng ở trang của từng công cụ.",

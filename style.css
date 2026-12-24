@@ -489,3 +489,11 @@ body.menu-open .m-nav { display: flex; flex-direction: column; padding: 8px 16px
 .sec-pics figure { margin: 0; }
 .sec-pics figcaption { color: var(--text-secondary); font-size: 13px; margin-top: 8px; }
 @media (max-width: 720px) { .steps.pics, .sec-pics { grid-template-columns: 1fr; } }
+.manual .steps { margin-top: 14px; }
+/* Người làm (trang Giới thiệu) */
+.maker { display: flex; gap: 24px; align-items: flex-start; }
+.maker img { border-radius: 50%; flex: none; object-fit: cover; border: 2px solid var(--accent); }
+.p-sec.maker h2 { margin: 0 0 4px; }
+.maker p { margin: 0 0 10px; }
+.maker-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
+@media (max-width: 720px) { .maker { flex-direction: column; } }

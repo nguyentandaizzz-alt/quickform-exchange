@@ -180,7 +180,8 @@
   }
 
   // Các bước cài kèm hình (hình vẽ trong guide-art.js). arts: tên hình theo thứ tự bước
-  const ZIP_ARTS = ["extract", "folder", "copy", "open"];
+  const ZIP_ARTS = ["extract", "runBat", "open"];
+  const COPY_ARTS = ["extract", "folder", "copy", "open"];
   const APP_ARTS = ["extract", "runExe", "smartscreen"];
   const MAC_ARTS = ["macUnzip", "macRun", "macDone"];
   const art = (name, o) => (window.GuideArt ? GuideArt(name, Object.assign({ app: t("install.anyApp"), host: "Photoshop / Illustrator", zip: "plugin.zip", lang }, o)) : "");
@@ -195,6 +196,12 @@
   const osName = (p) => (p.downloadMac ? "Windows, macOS" : t("d.winOnly"));
   // Hướng dẫn khi bị cảnh báo bảo mật (chữ ở install.security trong content.js)
   // Hình đặt trên, chữ chi tiết ở dưới. Cảnh báo SmartScreen chỉ hiện ở trang ứng dụng có file .exe (o trống = trang chung)
+  // Cách chép tay, dành cho máy không chạy được file .bat
+  function manualCopy(o) {
+    const M = (C().install || {}).manualCopy;
+    return M ? `<details class="faq manual"><summary>${esc(M.title)}</summary>${picSteps(M.steps, COPY_ARTS, o)}</details>` : "";
+  }
+
   function securityBox(mac, o) {
     const X = (C().install || {}).security;
     if (!X) return "";
@@ -233,7 +240,7 @@
         ${p.shortcut ? `<h3>${t("d.shortcut")}</h3><p>${p.shortcut.split("·").map((k) => k.trim().split("+").map((x) => `<kbd>${esc(x)}</kbd>`).join(" + ")).join(" &nbsp;&nbsp; ")}</p>` : ""}
         <h3>${t("d.features")}</h3><ul class="feat">${L(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
       install: `${securityBox(!!p.downloadMac, artOf(p, p.download))}
-        <h3>${t("d.stepsWin")}</h3>${artsFor(p) ? picSteps(L(p, "install"), artsFor(p), artOf(p, p.download)) : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
+        <h3>${t("d.stepsWin")}</h3>${artsFor(p) ? picSteps(L(p, "install"), artsFor(p), artOf(p, p.download)) + (p.type === "Panel CEP" ? manualCopy(artOf(p, p.download)) : "") : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
         ${p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : ""}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
@@ -309,6 +316,18 @@
       <a class="btn primary" href="#/contact">${t("contact")}</a>
     </section>`;
 
+  function makerCard() {
+    const M = S0.maker;
+    if (!M) return "";
+    const links = (S0.contacts || []).filter((c) => c.url && c.url !== "#");
+    return `<section class="p-sec maker card-box">
+        ${M.photo ? `<img src="${esc(M.photo)}" alt="${esc(M.name)}" width="112" height="112" loading="lazy">` : ""}
+        <div><h2>${esc(M.name)}</h2><p class="muted small">${esc(L(M, "role"))}</p>
+          ${(L(M, "bio") || []).map((s) => `<p>${fmt(s)}</p>`).join("")}
+          <div class="maker-links">${links.map((c) => `<a class="link" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)}</a>`).join("")}</div></div>
+      </section>`;
+  }
+
   function renderAbout() {
     const A = C().about || {};
     const stats = [
@@ -330,6 +349,8 @@
         <h2>${t("about.story")}</h2>
         <div class="prose">${(A.story || []).map((s) => `<p>${fmt(s)}</p>`).join("")}</div>
       </section>
+
+      ${makerCard()}
 
       <section class="p-sec">
         <h2>${t("about.values")}</h2>
@@ -364,7 +385,7 @@
         <section class="p-sec guide" id="g-${ty.id}">
           <div class="guide-head"><span class="apps">${appMarks(ty.apps)}</span><h2>${esc(ty.name)}</h2></div>
           <p class="muted">${fmt(ty.summary)}</p>
-          ${ty.id === "cep" ? picSteps(ty.steps, ZIP_ARTS) : ty.id === "app" ? picSteps(ty.steps, APP_ARTS, { zip: "app.zip", app: "App" }) : `<ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>`}
+          ${ty.id === "cep" ? picSteps(ty.steps, ZIP_ARTS) + manualCopy() : ty.id === "app" ? picSteps(ty.steps, APP_ARTS, { zip: "app.zip", app: "App" }) : `<ol class="steps">${ty.steps.map((s) => `<li><span>${fmt(s)}</span></li>`).join("")}</ol>`}
           ${ty.note ? `<p class="hint">${fmt(ty.note)}</p>` : ""}
           ${ty.uninstall ? `<details class="faq"><summary>${t("install.uninstall")}</summary><p>${fmt(ty.uninstall)}</p></details>` : ""}
         </section>`).join("")}
