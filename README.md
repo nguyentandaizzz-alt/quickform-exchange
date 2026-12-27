@@ -1,7 +1,7 @@
 # QuickForm Exchange
 
 Trang giới thiệu và tải các plugin, panel, script đồ hoạ miễn phí cho Photoshop, Illustrator và After Effects.
-Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không cần build.
+Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, sửa nội dung không cần build.
 
 ## Sửa nội dung
 
@@ -18,6 +18,12 @@ Website tĩnh (HTML/CSS/JS thuần), song ngữ Tiếng Việt / English, không
 | `assets/` | Logo, icon và màu thương hiệu QuickForm |
 
 > Mỗi lần sửa file `.js` hoặc `.css`, đổi số sau `?v=` trong `index.html` để người xem nhận bản mới ngay.
+
+## Link trang
+
+Link gọn dạng `quickform.ap.vn/ten-app` (lấy từ `id` trong `products.js`), `/donate`, `/install/uxp`… Link cũ `#/p/ten-app` vẫn chạy.
+Thêm app, đổi `id` hoặc sửa `index.html` xong thì chạy `node tools/tao-trang.mjs` để tạo lại file .html của từng trang.
+Quên chạy thì link vẫn mở được nhờ `404.html`. Đừng sửa tay các file đó.
 
 ## Chạy thử trên máy
 

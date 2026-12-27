@@ -170,7 +170,8 @@ window.PRODUCTS = [
     images: ["img/auto-rename-artboards-1.jpg"],
   },
   {
-    id: "text-image-auto-fill",
+    id: "auto-fill-name",
+    oldIds: ["text-image-auto-fill"], // tên cũ trong link, giữ để link đã chia sẻ vẫn chạy
     icon: "img/icon-auto-fill-name.png",
     name: "Auto Fill Name v3",
     version: "3.0.1",

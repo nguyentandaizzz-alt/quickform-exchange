@@ -61,7 +61,7 @@
   const author = () => S.author || S.brand;
 
   function card(p) {
-    return `<a class="card" href="#/p/${esc(p.id)}">
+    return `<a class="card" href="/${esc(p.id)}">
       <div class="card-head">${icon(p)}<div><h3>${esc(p.name)}${tag(p)}</h3><div class="by">${esc(typeName(p.type))} · v${esc(p.version)} · ${p.downloadMac ? "Windows, Mac" : "Windows"}</div></div></div>
       <p>${esc(L(p, "tagline"))}</p>
       <div class="card-foot"><div class="apps">${appMarks(p.apps)}</div><span class="free">${p.download ? t("free") : t("comingSoon")}</span></div>
@@ -95,11 +95,11 @@
             <p class="reveal r2">${esc(S.intro || "")}</p>
             <div class="reveal r3 feature-cta">
               <button class="btn primary lg" id="go-browse">${t("hero.explore")}</button>
-              <a class="btn outline lg" href="#/install">${t("hero.install")}</a>
+              <a class="btn outline lg" href="/install">${t("hero.install")}</a>
             </div>
           </div>
           <div class="feature-art showcase">
-            ${showcase.map((p, i) => `<a class="app-tile t${i + 1}" href="#/p/${esc(p.id)}" style="--d:${i * -1.2}s">
+            ${showcase.map((p, i) => `<a class="app-tile t${i + 1}" href="/${esc(p.id)}" style="--d:${i * -1.2}s">
               ${icon(p, "tile-icon", true)}
               <span class="tile-name">${esc(p.name)}</span>
               <span class="tile-apps">${appMarks(p.apps)}</span>
@@ -219,12 +219,12 @@
   const GUIDE_ID = { "Plugin UXP": "uxp", "Panel CEP": "cep", "ScriptUI Panel": "scriptui", "App Windows": "app" };
   function renderDetail(id, tab = "overview") {
     const p = P.find((x) => x.id === id);
-    if (!p) { location.hash = "#/"; return; }
+    if (!p) { go("/"); return; }
     const ty = typeName(p.type);
     const log = changelogOf(p);
     const yt = (p.video || "").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const dl = p.download
-      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><button type="button" class="sec-hint">${t("d.secHint")}</button><a class="donate-hint" href="#/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
+      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><button type="button" class="sec-hint">${t("d.secHint")}</button><a class="donate-hint" href="/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const demo = p.demo
@@ -246,16 +246,16 @@
         ${p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : ""}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
-          guide: `<a class="link" href="#/install/${GUIDE_ID[p.type] || ""}">${esc(t("d.guideFor", { type: ty }))}</a>`,
-          faq: `<a class="link" href="#/faq">${t("d.faqLink")}</a>`,
-          contact: `<a class="link" href="#/contact">${t("d.contactLink")}</a>`,
+          guide: `<a class="link" href="/install/${GUIDE_ID[p.type] || ""}">${esc(t("d.guideFor", { type: ty }))}</a>`,
+          faq: `<a class="link" href="/faq">${t("d.faqLink")}</a>`,
+          contact: `<a class="link" href="/contact">${t("d.contactLink")}</a>`,
         })}</p>`,
       versions: `<h3>${t("d.history")}</h3><div class="log">${log.map((c) => `<div><b>v${esc(c.v)}</b><span>${esc(c.note)}</span></div>`).join("")}</div>`,
     };
     const related = P.filter((x) => x.id !== p.id && x.apps.some((a) => p.apps.includes(a))).slice(0, 4);
     view.innerHTML = `
       <div class="wrap">
-        <div class="crumbs"><a href="#/">${t("nav.explore")}</a> / <a href="#/">${esc(APPS[p.apps[0]])}</a> / ${esc(p.name)}</div>
+        <div class="crumbs"><a href="/">${t("nav.explore")}</a> / <a href="/">${esc(APPS[p.apps[0]])}</a> / ${esc(p.name)}</div>
         <div class="d-head">
           ${icon(p)}
           <div>
@@ -315,7 +315,7 @@
     <section class="cta-band">
       <img src="assets/QuickForm-icon.svg" alt="" width="56" height="56" />
       <p>${fmt(text)}</p>
-      <a class="btn primary" href="#/contact">${t("contact")}</a>
+      <a class="btn primary" href="/contact">${t("contact")}</a>
     </section>`;
 
   function makerCard() {
@@ -341,7 +341,7 @@
     view.innerHTML = `<div class="wrap page wide">
       <div class="about-hero">
         <div>${pageHead(A.eyebrow, A.title, A.lead)}
-          <div class="feature-cta"><a class="btn primary" href="#/">${t("hero.explore")}</a><a class="btn outline" href="#/contact">${t("contact")}</a></div>
+          <div class="feature-cta"><a class="btn primary" href="/">${t("hero.explore")}</a><a class="btn outline" href="/contact">${t("contact")}</a></div>
         </div>
         <div class="about-mark" aria-hidden="true"><img src="assets/QuickForm-icon.svg" alt="" /></div>
       </div>
@@ -377,7 +377,7 @@
     const types = I.types || [];
     view.innerHTML = `<div class="wrap page wide">
       ${pageHead(t("page.support"), I.title, I.lead)}
-      <div class="type-switch" role="tablist">${types.map((ty) => `<a href="#/install/${ty.id}" role="tab" aria-selected="${ty.id === sub}"><span class="apps">${appMarks(ty.apps)}</span>${esc(ty.name)}</a>`).join("")}</div>
+      <div class="type-switch" role="tablist">${types.map((ty) => `<a href="/install/${ty.id}" role="tab" aria-selected="${ty.id === sub}"><span class="apps">${appMarks(ty.apps)}</span>${esc(ty.name)}</a>`).join("")}</div>
       ${securityBox(true)}
       <section class="note-box">
         <h3>${t("install.before")}</h3>
@@ -395,7 +395,7 @@
         <h2>${t("install.trouble")}</h2>
         ${(I.troubleshoot || []).map((x) => `<details class="faq"><summary>${esc(x.q)}</summary><p>${fmt(x.a)}</p></details>`).join("")}
       </section>
-      ${I.update ? `<section class="p-sec"><h2>${t("install.update")}</h2><p class="muted">${fmt(I.update)} <a class="link" href="#/changelog">${t("install.seeLog")}</a></p></section>` : ""}
+      ${I.update ? `<section class="p-sec"><h2>${t("install.update")}</h2><p class="muted">${fmt(I.update)} <a class="link" href="/changelog">${t("install.seeLog")}</a></p></section>` : ""}
       ${ctaBand(t("install.cta"))}
     </div>`;
     if (sub) { const el = $("#g-" + sub); if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "start" })); }
@@ -416,11 +416,11 @@
     view.innerHTML = `<div class="wrap page">
       ${pageHead(t("page.products"), t("log.title"), t("log.lead"))}
       <div class="timeline">${rows.map((r) => `
-        <a class="tl-item" href="#/p/${esc(r.p.id)}">
+        <a class="tl-item" href="/${esc(r.p.id)}">
           ${icon(r.p, "tl-icon")}
           <div><div class="tl-top"><b>${esc(r.p.name)}</b><span class="ver">v${esc(r.v)}</span>${r.v === r.p.version ? `<span class="pill on">${t("log.latest")}</span>` : ""}</div><p>${fmt(r.note)}</p></div>
         </a>`).join("")}</div>
-      ${soon.length ? `<section class="p-sec"><h2>${t("log.soon")}</h2><div class="timeline">${soon.map((p) => `<a class="tl-item" href="#/p/${esc(p.id)}">${icon(p, "tl-icon")}<div><div class="tl-top"><b>${esc(p.name)}</b><span class="pill">${t("log.wip")}</span></div><p>${esc(L(p, "tagline"))}</p></div></a>`).join("")}</div></section>` : ""}
+      ${soon.length ? `<section class="p-sec"><h2>${t("log.soon")}</h2><div class="timeline">${soon.map((p) => `<a class="tl-item" href="/${esc(p.id)}">${icon(p, "tl-icon")}<div><div class="tl-top"><b>${esc(p.name)}</b><span class="pill">${t("log.wip")}</span></div><p>${esc(L(p, "tagline"))}</p></div></a>`).join("")}</div></section>` : ""}
     </div>`;
   }
 
@@ -436,7 +436,7 @@
         <section class="card-box"><span class="v-icon">${svgIcon("bug")}</span><h2>${t("contact.bug")}</h2><p class="muted">${t("contact.bugLead")}</p><ul class="check-list">${(K.bugTemplate || []).map((x) => `<li>${fmt(x)}</li>`).join("")}</ul></section>
         <section class="card-box"><span class="v-icon">${svgIcon("idea")}</span><h2>${t("contact.idea")}</h2><p class="muted">${t("contact.ideaLead")}</p><ul class="check-list">${(K.ideaTips || []).map((x) => `<li>${fmt(x)}</li>`).join("")}</ul></section>
       </div>
-      <p class="muted small">${t("contact.before", { faq: `<a class="link" href="#/faq">${t("nav.faq")}</a>`, install: `<a class="link" href="#/install">${t("nav.installGuide")}</a>` })}</p>
+      <p class="muted small">${t("contact.before", { faq: `<a class="link" href="/faq">${t("nav.faq")}</a>`, install: `<a class="link" href="/install">${t("nav.installGuide")}</a>` })}</p>
     </div>`;
   }
 
@@ -471,7 +471,7 @@
       <section class="p-sec"><h2>${t("donate.other")}</h2>
         <ul class="check-list big">${(Dn.other || []).map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>
       </section>
-      ${Dn.thanks ? `<section class="cta-band"><span class="heart sm" aria-hidden="true">${svgIcon("heart")}</span><p>${fmt(Dn.thanks)}</p><a class="btn outline" href="#/">${t("donate.back")}</a></section>` : ""}
+      ${Dn.thanks ? `<section class="cta-band"><span class="heart sm" aria-hidden="true">${svgIcon("heart")}</span><p>${fmt(Dn.thanks)}</p><a class="btn outline" href="/">${t("donate.back")}</a></section>` : ""}
     </div>`;
     view.querySelectorAll(".copy-btn").forEach((b) => (b.onclick = async () => {
       try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = t("donate.copied"); } catch (e) { b.textContent = t("donate.copyFail"); }
@@ -483,7 +483,7 @@
     const T = C().terms || {};
     view.innerHTML = `<div class="wrap page">
       ${pageHead(t("page.legal"), T.title, T.updated ? t("terms.updated", { d: T.updated }) : "")}
-      <nav class="toc">${(T.sections || []).map((s, i) => `<a href="#/terms" data-sec="t${i}">${esc(s.h)}</a>`).join("")}</nav>
+      <nav class="toc">${(T.sections || []).map((s, i) => `<a href="/terms" data-sec="t${i}">${esc(s.h)}</a>`).join("")}</nav>
       ${(T.sections || []).map((s, i) => `<section class="p-sec legal" id="t${i}"><h2>${esc(s.h)}</h2>${s.p.map((x) => `<p>${fmt(x)}</p>`).join("")}</section>`).join("")}
     </div>`;
     view.querySelectorAll(".toc a").forEach((a) => (a.onclick = (e) => { e.preventDefault(); $("#" + a.dataset.sec).scrollIntoView({ behavior: "smooth" }); }));
@@ -511,15 +511,29 @@
   }
 
   // ---------- Router ----------
+  // Link gọn: /ten-app, /donate, /install/uxp. Link cũ dạng #/p/ten-app và #/donate vẫn mở đúng trang.
+  const findApp = (id) => P.find((x) => x.id === id || (x.oldIds || []).includes(id));
+  function cleanPath() {
+    const old = location.hash.startsWith("#/");
+    let path = old ? location.hash.slice(1).split("?")[0].replace(/^\/p\//, "/") : location.pathname;
+    try { path = decodeURIComponent(path); } catch (e) {}
+    path = "/" + path.replace(/\/index\.html$|\.html$/, "").replace(/^\/+|\/+$/g, "");
+    const app = findApp(path.slice(1));
+    if (app) path = "/" + app.id;
+    if (path === "/index") path = "/";
+    if (old || path !== location.pathname) history.replaceState(null, "", path + location.search);
+    return path;
+  }
+  function go(path) { history.pushState(null, "", path); route(); }
   function route() {
-    const h = location.hash.replace(/^#\/?/, "");
-    const [page, id] = h.split("/");
-    document.querySelectorAll(".top-nav a, .m-nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#/" + (page === "p" ? "" : page || "")));
+    const [page, id] = cleanPath().slice(1).split("/");
+    document.querySelectorAll(".top-nav a, .m-nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "/" + (findApp(page) ? "" : page || "")));
     document.body.classList.remove("menu-open");
     window.scrollTo(0, 0);
     const pages = { install: () => renderInstall(id), about: renderAbout, faq: renderFaq, changelog: renderChangelog, contact: renderContact, terms: renderTerms, donate: renderDonate };
     const titles = { install: "nav.installGuide", about: "nav.about", faq: "nav.faq", changelog: "nav.changelog", contact: "nav.contact", terms: "nav.terms", donate: "nav.donate" };
-    if (page === "p" && id) { renderDetail(decodeURIComponent(id)); const p = P.find((x) => x.id === decodeURIComponent(id)); document.title = `${p ? p.name : ""} — ${S.brand} Exchange`; }
+    const app = findApp(page);
+    if (app) { renderDetail(app.id); document.title = `${app.name} — ${S.brand} Exchange`; }
     else if (pages[page]) { pages[page](); document.title = `${t(titles[page])} — ${S.brand} Exchange`; }
     else { renderBrowse(); document.title = t("meta.title"); }
   }
@@ -527,11 +541,20 @@
   $("#lang-btn").onclick = () => setLang(lang === "vi" ? "en" : "vi");
   $("#search").addEventListener("input", (e) => {
     state.q = e.target.value.trim().toLowerCase();
-    if (!$("#grid") || location.hash.startsWith("#/p")) { location.hash = "#/"; return; }
+    if (!$("#grid")) { go("/"); return; }
     renderGrid();
   });
   $("#search").addEventListener("keydown", (e) => { if (e.key === "Enter" && $("#browse")) $("#browse").scrollIntoView({ behavior: "smooth" }); });
-  window.addEventListener("hashchange", route);
+  // Bấm link trong web thì đổi trang tại chỗ, không tải lại; link file, tab mới thì để trình duyệt tự xử lý
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || a.target || a.hasAttribute("download")) return;
+    const u = new URL(a.href);
+    if (u.origin !== location.origin || /\.\w+$/.test(u.pathname)) return;
+    e.preventDefault();
+    go(u.pathname + u.search + u.hash);
+  });
+  window.addEventListener("popstate", route);
   applyStatic();
   route();
 })();
