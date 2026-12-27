@@ -498,3 +498,12 @@ body.menu-open .m-nav { display: flex; flex-direction: column; padding: 8px 16px
 .maker p { margin: 0 0 10px; }
 .maker-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; }
 @media (max-width: 720px) { .maker { flex-direction: column; } }
+
+/* ---------- Cảm ơn đã tải ---------- */
+.thanks .crumbs { margin-bottom: 24px; }
+.thanks-head { display: flex; gap: 24px; align-items: center; margin-bottom: 28px; }
+.thanks-head .icon { width: 96px; height: 96px; flex: none; }
+.thanks-head h1 { margin-bottom: 6px; }
+.thanks-head p { color: var(--text-secondary); margin: 0 0 14px; }
+.thanks .cta-band { margin: 0 0 28px; }
+@media (max-width: 640px) { .thanks-head { flex-direction: column; align-items: flex-start; } }

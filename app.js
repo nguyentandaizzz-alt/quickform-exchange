@@ -204,15 +204,48 @@
     return M ? `<details class="faq manual"><summary>${esc(M.title)}</summary>${picSteps(M.steps, COPY_ARTS, o)}</details>` : "";
   }
 
-  function securityBox(mac, o) {
+  function securityBox(mac, o, only) {
     const X = (C().install || {}).security;
     if (!X) return "";
     const list = (a) => `<ul>${a.map((x) => `<li>${fmt(x)}</li>`).join("")}</ul>`;
     const fig = (name, i) => `<figure>${art(name, o)}<figcaption>${esc(X.pics[i])}</figcaption></figure>`;
     const exe = !o || o.exe, bat = !o || o.bat;
     return `<section class="note-box security" id="security"><h3>${esc(X.title)}</h3><p>${esc(X.lead)}</p>
-      <h4>Windows</h4><div class="sec-pics">${fig("unblock", 0)}${bat ? fig("batWarn", 3) : ""}${exe ? fig("smartscreen", 2) : ""}</div>${list(X.win)}
+      ${only === "mac" ? "" : `<h4>Windows</h4><div class="sec-pics">${fig("unblock", 0)}${bat ? fig("batWarn", 3) : ""}${exe ? fig("smartscreen", 2) : ""}</div>${list(X.win)}`}
       ${mac ? `<h4>Mac</h4><div class="sec-pics">${fig("macAllow", 1)}</div>${list(X.mac)}` : ""}</section>`;
+  }
+
+  const stepsWin = (p) => `<h3>${t("d.stepsWin")}</h3>${artsFor(p) ? picSteps(L(p, "install"), artsFor(p), artOf(p, p.download)) + (p.type === "Panel CEP" ? manualCopy(artOf(p, p.download)) : "") : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}`;
+  const stepsMac = (p) => (p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : "");
+
+  // ---------- Cảm ơn đã tải ----------
+  // Nút Tải mở /tai/ten-app (bản Mac: /tai/ten-app-mac) rồi file tự tải về.
+  // Số lượt xem các trang /tai/... trong Cloudflare Web Analytics chính là số lượt bấm tải.
+  let autoDownload = false; // chỉ bật khi khách vừa bấm nút Tải; mở thẳng link, F5 hay bấm Back thì không tự tải
+  function findDownload(slug) {
+    let p = findApp(slug);
+    if (p && p.download) return { p, url: p.download, mac: false };
+    p = /-mac$/.test(slug || "") && findApp(slug.slice(0, -4));
+    return p && p.downloadMac ? { p, url: p.downloadMac, mac: true } : null;
+  }
+  function renderThanks({ p, url, mac }) {
+    const start = autoDownload;
+    autoDownload = false;
+    view.innerHTML = `<div class="wrap page thanks">
+      <div class="crumbs"><a href="/">${t("nav.explore")}</a> / <a href="/${esc(p.id)}">${esc(p.name)}</a> / ${t("thanks.crumb")}</div>
+      <div class="thanks-head">${icon(p)}<div>
+        <h1>${esc(t("thanks.title", { name: p.name }))}</h1>
+        <p>${t(start ? "thanks.started" : "thanks.ready")}</p>
+        <a class="btn ${start ? "outline" : "primary"}" href="${esc(url)}" download>${t(start ? "thanks.again" : mac ? "d.downloadMac" : "d.downloadWin")}</a>
+      </div></div>
+      <section class="cta-band"><span class="heart sm" aria-hidden="true">${svgIcon("heart")}</span><p>${t("thanks.donate")}</p><a class="btn primary" href="/donate">${t("nav.donate")}</a></section>
+      <div class="d-main">${securityBox(mac, artOf(p, url), mac ? "mac" : "win")}${mac ? stepsMac(p) : stepsWin(p)}</div>
+    </div>`;
+    if (start) {
+      const a = document.createElement("a");
+      a.href = url; a.download = "";
+      document.body.append(a); a.click(); a.remove();
+    }
   }
 
   // ---------- Detail ----------
@@ -224,7 +257,7 @@
     const log = changelogOf(p);
     const yt = (p.video || "").match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
     const dl = p.download
-      ? `<a class="btn primary lg" href="${esc(p.download)}" target="_blank" rel="noopener">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="${esc(p.downloadMac)}" target="_blank" rel="noopener">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><button type="button" class="sec-hint">${t("d.secHint")}</button><a class="donate-hint" href="/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
+      ? `<a class="btn primary lg" href="/tai/${esc(p.id)}">${t("d.downloadWin")}</a>${p.downloadMac ? `<a class="btn outline lg" href="/tai/${esc(p.id)}-mac">${t("d.downloadMac")}</a>` : ""}<small>${t("d.version")} ${esc(p.version)} · ${esc(osName(p))}</small><button type="button" class="sec-hint">${t("d.secHint")}</button><a class="donate-hint" href="/donate">${svgIcon("heart")}${t("d.donateHint")}</a>`
       : `<span class="btn primary lg" aria-disabled="true">${t("tag.soon")}</span><small>${t("d.inProgress")}</small>`;
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     const demo = p.demo
@@ -242,8 +275,8 @@
         ${p.shortcut ? `<h3>${t("d.shortcut")}</h3><p>${p.shortcut.split("·").map((k) => k.trim().split("+").map((x) => `<kbd>${esc(x)}</kbd>`).join(" + ")).join(" &nbsp;&nbsp; ")}</p>` : ""}
         <h3>${t("d.features")}</h3><ul class="feat">${L(p, "features").map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`,
       install: `${securityBox(!!p.downloadMac, artOf(p, p.download))}
-        <h3>${t("d.stepsWin")}</h3>${artsFor(p) ? picSteps(L(p, "install"), artsFor(p), artOf(p, p.download)) + (p.type === "Panel CEP" ? manualCopy(artOf(p, p.download)) : "") : `<ol class="steps">${L(p, "install").map((s) => `<li>${esc(s)}</li>`).join("")}</ol>`}
-        ${p.installMac ? `<h3>${t("d.stepsMac")}</h3>${picSteps(L(p, "installMac"), MAC_ARTS, artOf(p, p.downloadMac))}` : ""}
+        ${stepsWin(p)}
+        ${stepsMac(p)}
         <h3>${t("d.req")}</h3><p>${esc(L(p, "requirements"))}</p>
         <h3>${t("d.trouble")}</h3><p>${t("d.troubleText", {
           guide: `<a class="link" href="/install/${GUIDE_ID[p.type] || ""}">${esc(t("d.guideFor", { type: ty }))}</a>`,
@@ -534,6 +567,7 @@
     const titles = { install: "nav.installGuide", about: "nav.about", faq: "nav.faq", changelog: "nav.changelog", contact: "nav.contact", terms: "nav.terms", donate: "nav.donate" };
     const app = findApp(page);
     if (app) { renderDetail(app.id); document.title = `${app.name} — ${S.brand} Exchange`; }
+    else if (page === "tai" && findDownload(id)) { const d = findDownload(id); renderThanks(d); document.title = `${t("thanks.title", { name: d.p.name })} — ${S.brand} Exchange`; }
     else if (pages[page]) { pages[page](); document.title = `${t(titles[page])} — ${S.brand} Exchange`; }
     else { renderBrowse(); document.title = t("meta.title"); }
   }
@@ -552,6 +586,7 @@
     const u = new URL(a.href);
     if (u.origin !== location.origin || /\.\w+$/.test(u.pathname)) return;
     e.preventDefault();
+    autoDownload = u.pathname.startsWith("/tai/");
     go(u.pathname + u.search + u.hash);
   });
   window.addEventListener("popstate", route);

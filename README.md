@@ -25,6 +25,10 @@ Link gọn dạng `quickform.ap.vn/ten-app` (lấy từ `id` trong `products.js`
 Thêm app, đổi `id` hoặc sửa `index.html` xong thì chạy `node tools/tao-trang.mjs` để tạo lại file .html của từng trang.
 Quên chạy thì link vẫn mở được nhờ `404.html`. Đừng sửa tay các file đó.
 
+## Xem lượt truy cập và lượt tải
+
+Cloudflare → Web analytics → `quickform.ap.vn`. Trang `/tai/ten-app` có bao nhiêu lượt xem là app đó có bấy nhiêu lượt bấm tải (bản Mac: `/tai/ten-app-mac`).
+
 ## Chạy thử trên máy
 
 Mở `index.html` qua một web server tĩnh bất kỳ (ví dụ extension Live Server của VS Code).

@@ -16,7 +16,7 @@ const vi = I18N.vi;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const base = fs.readFileSync(path.join(root, "index.html"), "utf8");
 
-function page(file, url, title, desc, image) {
+function page(file, url, title, desc, image, noindex) {
   let h = base;
   const set = (re, val) => { if (!re.test(h)) throw new Error("Không thấy " + re + " trong index.html"); h = h.replace(re, (_, a, b) => a + esc(val) + b); };
   set(/(<title>)[^<]*(<\/title>)/, title);
@@ -26,6 +26,7 @@ function page(file, url, title, desc, image) {
   set(/(property="og:url" content=")[^"]*(")/, SITE_URL + url);
   if (image) set(/(property="og:image" content=")[^"]*(")/, SITE_URL + "/" + image);
   h = h.replace(/^<!doctype html>/i, (m) => m + "\n" + MARK);
+  if (noindex) h = h.replace(/(\n\s*)<link rel="canonical"/, '$1<meta name="robots" content="noindex" />$&');
   const out = path.join(root, file);
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, h);
@@ -35,8 +36,11 @@ function page(file, url, title, desc, image) {
 const made = new Set();
 const PAGES = { about: "nav.about", faq: "nav.faq", changelog: "nav.changelog", contact: "nav.contact", terms: "nav.terms", donate: "nav.donate" };
 for (const p of PRODUCTS) {
-  if (PAGES[p.id] || ["install", "index", "404", "img", "assets", "downloads", "tools"].includes(p.id)) throw new Error("id trùng tên trang: " + p.id);
+  if (PAGES[p.id] || ["install", "index", "404", "img", "assets", "downloads", "tools", "tai"].includes(p.id)) throw new Error("id trùng tên trang: " + p.id);
   page(p.id + ".html", "/" + p.id, `${p.name} — QuickForm Exchange`, p.tagline, (p.images || [])[0] || p.icon);
+  // Trang "Cảm ơn đã tải", Cloudflare đếm lượt xem trang này làm lượt tải
+  for (const [url, end] of [[p.download, ""], [p.downloadMac, "-mac"]])
+    if (url && url !== "#") page(`tai/${p.id}${end}.html`, `/tai/${p.id}${end}`, `Tải ${p.name}${end ? " cho Mac" : ""} — QuickForm Exchange`, p.tagline, (p.images || [])[0] || p.icon, true);
 }
 for (const [id, key] of Object.entries(PAGES)) page(id + ".html", "/" + id, `${vi[key]} — QuickForm Exchange`);
 page("install/index.html", "/install", `${vi["nav.installGuide"]} — QuickForm Exchange`);
@@ -44,7 +48,7 @@ for (const ty of CONTENT.install.types) page(`install/${ty.id}.html`, "/install/
 page("404.html", "/", "QuickForm Exchange");
 
 // Xoá trang tự tạo của app đã bỏ hoặc đổi id
-for (const dir of ["", "install"]) for (const n of fs.readdirSync(path.join(root, dir))) {
+for (const dir of ["", "install", "tai"]) for (const n of fs.readdirSync(path.join(root, dir))) {
   const f = dir ? dir + "/" + n : n;
   if (n.endsWith(".html") && !made.has(f) && fs.readFileSync(path.join(root, f), "utf8").includes(MARK)) fs.rmSync(path.join(root, f));
 }

@@ -254,7 +254,8 @@ window.CONTENT_EN = {
       {
         h: "Privacy",
         p: [
-          "This site has no account sign-up, no forms that collect information, and no advertising cookies or tracking tools.",
+          "This site has no account sign-up, no forms that collect information, and no advertising cookies.",
+          "The site uses Cloudflare Web Analytics to count page views and download clicks. The figures are aggregate only (pages viewed, referring site, country, browser and device type). It doesn't use cookies and isn't used to identify you.",
           "The site only stores a few small settings in your own browser (for example, your language choice and whether you've seen the intro animation). Fonts are loaded from Google Fonts; the hosting provider may keep basic access logs (IP address, time) under its own policy.",
           "The tools run on your computer and don't send your design files anywhere.",
         ],

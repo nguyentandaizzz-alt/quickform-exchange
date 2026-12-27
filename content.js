@@ -258,7 +258,8 @@ window.CONTENT = {
       {
         h: "Quyền riêng tư",
         p: [
-          "Trang web không có đăng ký tài khoản, không có form thu thập thông tin và không dùng cookie quảng cáo hay công cụ theo dõi.",
+          "Trang web không có đăng ký tài khoản, không có form thu thập thông tin và không dùng cookie quảng cáo.",
+          "Trang dùng Cloudflare Web Analytics để đếm lượt xem trang và lượt bấm tải. Số liệu chỉ ở dạng tổng hợp (trang được xem, trang giới thiệu, quốc gia, loại trình duyệt và thiết bị), không dùng cookie và không dùng để nhận diện bạn.",
           "Trang chỉ lưu một vài thiết lập nhỏ ngay trên trình duyệt của bạn (ví dụ: ngôn ngữ bạn chọn, đã xem hiệu ứng mở đầu hay chưa). Phông chữ được tải từ Google Fonts; nhà cung cấp hosting có thể ghi nhật ký truy cập cơ bản (địa chỉ IP, thời gian) theo chính sách của họ.",
           "Các công cụ chạy trên máy bạn và không gửi file thiết kế của bạn đi đâu.",
         ],

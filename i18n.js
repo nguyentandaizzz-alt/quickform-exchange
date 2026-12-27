@@ -23,6 +23,7 @@ window.I18N = {
     "browse.allTools": "Tất cả công cụ", "browse.results": "kết quả", "browse.filter": "Bộ lọc", "browse.sort": "Sắp xếp",
     "browse.sortFeatured": "Nổi bật", "browse.sortName": "Tên A–Z", "browse.empty": "Không tìm thấy công cụ phù hợp.",
 
+    "thanks.crumb": "Tải về", "thanks.title": "Cảm ơn bạn đã tải {name}", "thanks.started": "File đang được tải về máy. Trong lúc chờ, xem cách cài ở bên dưới.", "thanks.ready": "Bấm nút bên dưới để tải file, rồi làm theo hướng dẫn cài.", "thanks.again": "Chưa thấy file? Tải lại", "thanks.donate": "Công cụ này miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ để QuickForm có thêm công cụ mới.",
     "d.download": "Tải miễn phí", "d.downloadWin": "Tải cho Windows", "d.winOnly": "Chỉ có Windows", "d.os": "Hệ điều hành", "d.stepsWin": "Cài trên Windows", "d.stepsMac": "Cài trên Mac", "d.zoom": "Xem ảnh lớn", "d.secHint": "Windows cảnh báo bảo mật? Xem cách xử lý", "d.demo": "Video minh hoạ cách dùng", "d.downloadMac": "Tải cho Mac", "d.version": "Phiên bản", "d.donateHint": "Thấy hữu ích? Ủng hộ nhà phát triển",
     "d.inProgress": "Đang hoàn thiện", "d.shotPh": "Ảnh chụp màn hình sẽ hiển thị tại đây", "d.shotAlt": "Ảnh",
     "d.tabOverview": "Tổng quan", "d.tabInstall": "Cài đặt", "d.tabVersions": "Phiên bản",
@@ -70,6 +71,7 @@ window.I18N = {
     "browse.allTools": "All tools", "browse.results": "results", "browse.filter": "Filters", "browse.sort": "Sort",
     "browse.sortFeatured": "Featured", "browse.sortName": "Name A–Z", "browse.empty": "No matching tools found.",
 
+    "thanks.crumb": "Download", "thanks.title": "Thanks for downloading {name}", "thanks.started": "Your download has started. While you wait, see how to install it below.", "thanks.ready": "Use the button below to download the file, then follow the install steps.", "thanks.again": "No file yet? Download again", "thanks.donate": "This tool is free. If you find it useful, you can support QuickForm so more tools can be made.",
     "d.download": "Download free", "d.downloadWin": "Download for Windows", "d.winOnly": "Windows only", "d.os": "Operating system", "d.stepsWin": "Install on Windows", "d.stepsMac": "Install on Mac", "d.zoom": "View full size", "d.secHint": "Windows security warning? See what to do", "d.demo": "How it works video:", "d.downloadMac": "Download for Mac", "d.version": "Version", "d.donateHint": "Find it useful? Support the developer",
     "d.inProgress": "In progress", "d.shotPh": "Screenshots will appear here", "d.shotAlt": "Screenshot of",
     "d.tabOverview": "Overview", "d.tabInstall": "Install", "d.tabVersions": "Versions",
