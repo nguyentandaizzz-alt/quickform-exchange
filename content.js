@@ -53,7 +53,7 @@ window.CONTENT = {
         "**Edge chặn file:** nhấn **Ctrl+J**, bấm **⋯** cạnh file → **Keep** (Giữ lại) → **Show more** → **Keep anyway**.",
         "**Trình duyệt báo file nguy hiểm hoặc có virus:** dừng lại, đừng mở file. Chụp màn hình gửi qua trang Liên hệ.",
         "**Giải nén bị Windows chặn:** chuột phải vào file .zip → **Properties** → tick **Unblock** → **OK**, rồi giải nén lại.",
-        "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Chỉ gặp với ứng dụng có file .exe, như CapCut Packer.",
+        "**Mở file .exe hiện bảng xanh \"Windows protected your PC\":** bấm **More info** (Thông tin thêm) → **Run anyway** (Vẫn chạy). Chỉ gặp với ứng dụng có file .exe, như CapCut Packer và QF Việt Hóa Font.",
         "**Bấm file .bat hiện hộp \"Open File - Security Warning\":** bấm **Run** (Chạy). Máy bật Smart App Control sẽ chặn hẳn file .bat, khi đó cài theo cách chép tay.",
         "**Phần mềm diệt virus xoá hoặc cách ly file:** đừng tắt phần mềm diệt virus. Chụp lại cảnh báo và gửi qua trang Liên hệ để kiểm tra.",
       ],
@@ -252,7 +252,7 @@ window.CONTENT = {
       {
         h: "Thương hiệu",
         p: [
-          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. CapCut là thương hiệu của chủ sở hữu tương ứng. QuickForm là dự án độc lập, không liên kết và không được các hãng này bảo trợ. Các ký hiệu Ps / Ai / Ae và logo CapCut trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
+          "Adobe, Photoshop, Illustrator và After Effects là thương hiệu của Adobe Inc. Windows là thương hiệu của Microsoft. CapCut là thương hiệu của chủ sở hữu tương ứng. QuickForm là dự án độc lập, không liên kết và không được các hãng này bảo trợ. Các ký hiệu Ps / Ai / Ae và logo CapCut, Windows trên trang chỉ để cho biết công cụ chạy trên phần mềm nào.",
         ],
       },
       {

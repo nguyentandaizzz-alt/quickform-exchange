@@ -3,8 +3,8 @@
   // Link "#" là chưa có file tải: coi như sắp ra mắt để không hiện nút tải hỏng
   P.forEach((p) => { if (p.download === "#") p.download = ""; });
   const S0 = window.SITE || {};
-  const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects", cc: "CapCut" };
-  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae", cc: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"/></svg>' };
+  const APPS = { ps: "Photoshop", ai: "Illustrator", ae: "After Effects", cc: "CapCut", win: "Windows" };
+  const ABBR = { ps: "Ps", ai: "Ai", ae: "Ae", cc: '<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z"/></svg>', win: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 2h9.500v9.500H2zM12.500 2H22v9.500h-9.500zM2 12.500h9.500V22H2zM12.500 12.500H22V22h-9.500z"/></svg>' };
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const view = $("#view");
@@ -188,7 +188,7 @@
   const MAC_ARTS = ["macUnzip", "macRun", "macDone"];
   const art = (name, o) => (window.GuideArt ? GuideArt(name, Object.assign({ app: t("install.anyApp"), host: "Photoshop / Illustrator", zip: "plugin.zip", lang }, o)) : "");
   const picSteps = (items, arts, o) => `<ol class="steps pics">${items.map((s, i) => `<li>${art(arts[i], o)}<span>${fmt(s)}</span></li>`).join("")}</ol>`;
-  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop(), exe: p.type === "App Windows", bat: p.type === "Panel CEP" });
+  const artOf = (p, url) => ({ app: p.name, host: APPS[p.apps[0]], zip: String(url || "plugin.zip").split("/").pop(), exe: p.type === "App Windows", exeName: p.exe, icon: p.icon, bat: p.type === "Panel CEP" });
   const artsFor = (p) => {
     const arts = { "Panel CEP": ZIP_ARTS, "App Windows": APP_ARTS }[p.type];
     return arts && /\.zip$/.test(p.download || "") && L(p, "install").length === arts.length ? arts : null;

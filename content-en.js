@@ -54,7 +54,7 @@ window.CONTENT_EN = {
         "**Edge blocks the file:** press **Ctrl+J**, click **⋯** next to the file → **Keep** → **Show more** → **Keep anyway**.",
         "**Your browser says the file is dangerous or has a virus:** stop and don't open it. Send a screenshot through the Contact page.",
         "**Windows blocks extracting:** right-click the .zip → **Properties** → tick **Unblock** → **OK**, then extract again.",
-        "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. Only apps that come as an .exe show this, such as CapCut Packer.",
+        "**An .exe shows the blue \"Windows protected your PC\" window:** click **More info** → **Run anyway**. Only apps that come as an .exe show this, such as CapCut Packer and QF Việt Hóa Font.",
         "**The .bat file shows \"Open File - Security Warning\":** click **Run**. PCs with Smart App Control turned on block .bat files completely; in that case, copy the folder by hand.",
         "**Your antivirus deletes or quarantines the file:** don't turn your antivirus off. Send a screenshot of the warning through the Contact page so it can be checked.",
       ],
@@ -248,7 +248,7 @@ window.CONTENT_EN = {
       {
         h: "Trademarks",
         p: [
-          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. CapCut is a trademark of its respective owner. QuickForm is an independent project, not affiliated with or endorsed by these companies. The Ps / Ai / Ae marks and the CapCut logo on this site only indicate which app a tool runs in.",
+          "Adobe, Photoshop, Illustrator and After Effects are trademarks of Adobe Inc. Windows is a trademark of Microsoft. CapCut is a trademark of its respective owner. QuickForm is an independent project, not affiliated with or endorsed by these companies. The Ps / Ai / Ae marks and the CapCut and Windows logos on this site only indicate which app a tool runs in.",
         ],
       },
       {

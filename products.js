@@ -1,6 +1,6 @@
 // ============================================================
 //  DANH SÁCH SẢN PHẨM — sửa file này để thêm / bớt plugin.
-//  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects | "cc" CapCut
+//  apps:   "ps" Photoshop | "ai" Illustrator | "ae" After Effects | "cc" CapCut | "win" ứng dụng Windows dùng độc lập
 //  icon:   file icon thật của app, vd "img/icon-abc.png". Không có thì web vẽ theo glyph
 //  glyph:  hình trong icon: copy | rename | fill | calendar | bolt | wave
 //  download: link tải (sau này trỏ tới GitHub Releases), "" hoặc "#" = sắp ra mắt
@@ -14,6 +14,61 @@
 //          thì trang tiếng Anh tự dùng tiếng Việt.
 // ============================================================
 window.PRODUCTS = [
+  {
+    id: "viet-hoa-font",
+    icon: "img/icon-viet-hoa-font.png",
+    name: "QF Việt Hóa Font",
+    version: "1.4.0",
+    apps: ["win"],
+    type: "App Windows",
+    exe: "QF-Viet-Hoa-Font-Setup",
+    glyph: "text",
+    status: "new",
+    tagline: "Thêm đủ 134 chữ tiếng Việt có dấu vào font .ttf / .otf chỉ trong vài giây.",
+    description:
+      "Font đẹp nhưng gõ tiếng Việt ra ô vuông hoặc nhảy sang font khác? Kéo font vào app, app thêm các chữ có dấu còn thiếu, chấm điểm trên thang 100, tự sửa lỗi đặt dấu rồi cho bạn xem trước và sau. Ưng thì cài vào máy hoặc xuất ra font mới tên “Tên font VN”. File gốc luôn giữ nguyên.",
+    features: [
+      "Thêm đủ 134 chữ có dấu, dùng lại dấu sẵn có của font để hợp với nét chữ",
+      "Chuyển font VNI-Windows và TCVN3 (ABC) đời cũ sang Unicode",
+      "Kiểm 10 nhóm lỗi, chấm điểm 100 và tự sửa dấu chạm chữ, lệch tâm, bị cắt đầu",
+      "Sửa tay từng dấu bằng phím mũi tên khi muốn chỉnh kỹ hơn",
+      "Kéo thả một file, nhiều file hoặc cả thư mục font",
+      "Cài font vào Windows ngay trong app, hoặc xuất file để dùng nơi khác",
+      "Xử lý ngay trên máy bạn, không gửi font lên mạng",
+    ],
+    requirements: "Windows 10 / 11 64-bit",
+    install: [
+      "Tải file .zip (khoảng 30 MB), chuột phải → Extract All (Giải nén tất cả).",
+      "Mở thư mục vừa giải nén, bấm đúp QF-Viet-Hoa-Font-Setup-1.4.0.exe rồi làm theo hướng dẫn trên màn hình. Không cần quyền admin.",
+      "Windows hiện bảng xanh thì bấm Thông tin thêm → Vẫn chạy. Chỉ làm vậy với file tải từ trang này.",
+    ],
+    changelog: [{ v: "1.4.0", note: "Bản đầu tiên đăng trên web." }],
+    en: {
+      tagline: "Add all 134 Vietnamese accented letters to a .ttf / .otf font in seconds.",
+      description:
+        "Does a font you like show empty boxes when you type Vietnamese? Drop it into the app: it adds the missing accented letters, scores the result out of 100, fixes misplaced accents and shows you before and after. Then install it or export a new font named “Font name VN”. Your original file is never changed.",
+      features: [
+        "Adds all 134 accented letters, reusing the font's own accents to match its style",
+        "Converts legacy VNI-Windows and TCVN3 (ABC) fonts to Unicode",
+        "Checks 10 groups of errors, scores out of 100 and fixes touching, off-center or clipped accents",
+        "Nudge any accent by hand with the arrow keys",
+        "Drop in one file, several files or a whole folder",
+        "Install the font to Windows from the app, or export a file to use elsewhere",
+        "Works on your computer, your fonts are never uploaded",
+      ],
+      requirements: "Windows 10 / 11 64-bit · Vietnamese interface",
+      install: [
+        "Download the .zip (about 30 MB), then right-click → Extract All.",
+        "Open the extracted folder, double-click QF-Viet-Hoa-Font-Setup-1.4.0.exe and follow the steps. No admin rights needed.",
+        "If Windows shows a blue window, click More info → Run anyway. Only do this with files downloaded from this site.",
+      ],
+      changelog: ["First version on this site."],
+    },
+    download: "downloads/QF-Viet-Hoa-Font-Windows.zip",
+    video: "",
+    demo: "img/viet-hoa-font-demo.mp4",
+    images: ["img/viet-hoa-font-1.jpg", "img/viet-hoa-font-2.jpg"],
+  },
   {
     id: "capcut-packer",
     icon: "img/icon-capcut-packer.png",
